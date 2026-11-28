@@ -1,0 +1,15 @@
+Task 1 summary - New York (NYPD Complaint Data Historic, qgea-i56i)
+
+1. raw rows: 1,658,982
+2. after removing duplicate reports: 1,658,981  (removed 1)
+3. after removing rows without a valid date: 1,658,981  (removed 0)
+4. after removing rows without a neighbourhood (precinct): 1,658,887  (removed 94)
+5. after removing rows without valid coordinates: 1,658,858  (removed 29)
+6. after keeping only incidents inside NYC: 1,655,896  (removed 2,962)
+
+Neighbourhoods (police precincts): 78
+Date range: 2022-01-01 to 2024-12-31
+
+Category counts (clean rows): other=276,316, persons=598,977, property=780,603
+Summary table rows: 2808 (78 precincts x 36 months)
+Offence-to-category mapping: see t1_category_mapping.csv and categories.py
