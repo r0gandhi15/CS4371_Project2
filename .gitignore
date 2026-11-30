@@ -1,0 +1,9 @@
+# Python virtual environment
+.venv/
+
+# Private API credentials
+.env
+
+# Python-generated files
+__pycache__/
+*.pyc
