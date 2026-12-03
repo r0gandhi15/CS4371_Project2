@@ -1,0 +1,128 @@
+TASK 3: LLM CRIME ESTIMATION
+City: New York
+Period: January 2022 - December 2024
+Ground truth: Task 1 reported crime data
+
+============================================================
+Provider: groq
+Model: openai/gpt-oss-120b
+Condition: ungrounded
+------------------------------------------------------------
+spearman_correlation: 0.17579041194267084
+top5_overlap: 0
+top5_overlap_percent: 0.0
+actual_top5: ['Precinct 75', 'Precinct 14', 'Precinct 40', 'Precinct 44', 'Precinct 43']
+predicted_top5: ['Precinct 94', 'Precinct 90', 'Precinct 88', 'Precinct 84', 'Precinct 79']
+median_absolute_percentage_error: 64.58479057977252
+percentage_error_sample_size: 78
+expected_neighbourhoods: 78
+valid_predictions: 78
+coverage_percent: 100.0
+missing_count: 0
+invented_count: 0
+duplicate_count: 0
+invalid_count: 0
+valid_json: True
+valid_structure: True
+
+Validation diagnostics:
+valid_json: True
+valid_structure: True
+missing: []
+invented: []
+duplicates: []
+invalid_entries: []
+valid_predictions: 78
+
+============================================================
+Provider: groq
+Model: openai/gpt-oss-120b
+Condition: grounded
+------------------------------------------------------------
+spearman_correlation: 0.9750639695020042
+top5_overlap: 5
+top5_overlap_percent: 100.0
+actual_top5: ['Precinct 75', 'Precinct 14', 'Precinct 40', 'Precinct 44', 'Precinct 43']
+predicted_top5: ['Precinct 75', 'Precinct 14', 'Precinct 40', 'Precinct 44', 'Precinct 43']
+median_absolute_percentage_error: 3.6617572353067585e-08
+percentage_error_sample_size: 78
+expected_neighbourhoods: 78
+valid_predictions: 78
+coverage_percent: 100.0
+missing_count: 0
+invented_count: 0
+duplicate_count: 0
+invalid_count: 0
+valid_json: True
+valid_structure: True
+
+Validation diagnostics:
+valid_json: True
+valid_structure: True
+missing: []
+invented: []
+duplicates: []
+invalid_entries: []
+valid_predictions: 78
+
+============================================================
+Provider: gemini
+Model: gemini-3.5-flash
+Condition: ungrounded
+------------------------------------------------------------
+spearman_correlation: 0.87285786219651
+top5_overlap: 4
+top5_overlap_percent: 80.0
+actual_top5: ['Precinct 75', 'Precinct 14', 'Precinct 40', 'Precinct 44', 'Precinct 43']
+predicted_top5: ['Precinct 75', 'Precinct 14', 'Precinct 44', 'Precinct 52', 'Precinct 40']
+median_absolute_percentage_error: 35.63887961556257
+percentage_error_sample_size: 78
+expected_neighbourhoods: 78
+valid_predictions: 78
+coverage_percent: 100.0
+missing_count: 0
+invented_count: 0
+duplicate_count: 0
+invalid_count: 0
+valid_json: True
+valid_structure: True
+
+Validation diagnostics:
+valid_json: True
+valid_structure: True
+missing: []
+invented: []
+duplicates: []
+invalid_entries: []
+valid_predictions: 78
+
+============================================================
+Provider: gemini
+Model: gemini-3.5-flash
+Condition: grounded
+------------------------------------------------------------
+spearman_correlation: 0.97807888148679
+top5_overlap: 5
+top5_overlap_percent: 100.0
+actual_top5: ['Precinct 75', 'Precinct 14', 'Precinct 40', 'Precinct 44', 'Precinct 43']
+predicted_top5: ['Precinct 75', 'Precinct 14', 'Precinct 40', 'Precinct 44', 'Precinct 43']
+median_absolute_percentage_error: 3.6617572353067585e-08
+percentage_error_sample_size: 78
+expected_neighbourhoods: 78
+valid_predictions: 78
+coverage_percent: 100.0
+missing_count: 0
+invented_count: 0
+duplicate_count: 0
+invalid_count: 0
+valid_json: True
+valid_structure: True
+
+Validation diagnostics:
+valid_json: True
+valid_structure: True
+missing: []
+invented: []
+duplicates: []
+invalid_entries: []
+valid_predictions: 78
