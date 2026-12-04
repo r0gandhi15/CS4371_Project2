@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-04T22:34:04.540587+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"Only New York is supported.\"\n}",
+  "raw_response": {
+    "id": "chatcmpl-58d2a60a-97c9-4a5a-9950-20c2958dc235",
+    "object": "chat.completion",
+    "created": 1796423644,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"Only New York is supported.\"\n}",
+          "reasoning": "We need to parse user request. The system is a strict JSON parser for a travel assistant covering ONLY New York. The user asks about Chicago, which is out of scope. So intent should be out_of_scope, city null (or maybe city is Chicago? But out_of_scope reason says out of scope). According to spec, we must return keys: intent, city, check_in, nights, guests, max_price_per_night, month, preferences, out_of_scope_reason. Since it's out of scope, we set out_of_scope_reason to something explaining. All other fields null. Intent: 'out_of_scope'. City: null (since out of scope). out_of_scope_reason: \"Only New York is supported.\" Provide JSON only.\n\n"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.215004974,
+      "prompt_tokens": 314,
+      "prompt_time": 0.015762183,
+      "completion_tokens": 234,
+      "completion_time": 0.487328568,
+      "total_tokens": 548,
+      "total_time": 0.503090751,
+      "completion_tokens_details": {
+        "reasoning_tokens": 151
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_245acb052a",
+    "x_groq": {
+      "id": "req_01m91k2wpgeqq87vnj7j930811",
+      "seed": 1184860274
+    },
+    "service_tier": "on_demand"
+  }
+}

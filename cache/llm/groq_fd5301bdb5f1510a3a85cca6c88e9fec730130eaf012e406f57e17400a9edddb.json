@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-04T22:34:34.298484+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 7,\n  \"guests\": null,\n  \"max_price_per_night\": 200.0,\n  \"month\": 7,\n  \"preferences\": \"museums\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-ca03d6c6-a8af-4383-8b89-806c1104fdaa",
+    "object": "chat.completion",
+    "created": 1796423674,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 7,\n  \"guests\": null,\n  \"max_price_per_night\": 200.0,\n  \"month\": 7,\n  \"preferences\": \"museums\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. The user says \"I plan on staying 7 days in July\". They have previously collected details: city New York, check_in null, nights null, guests null, max_price_per_night 200.0, month null, preferences \"museums\". Now they say staying 7 days in July. That indicates they are specifying nights = 7, month = 7 (July). Possibly also check_in? Not given. So we need to set intent. Which intent corresponds? Possibly task6_best_month? That is about best month to travel. But they are specifying month, not asking. Could be combined? The user is providing details for a booking: nights and month. The system likely expects to collect details for a hotel search (task4_hotels) maybe. The intent could be task4_hotels (search hotels). The user hasn't asked a question, just providing info. The appropriate intent might be combined? The list includes 'combined' for multiple intents. But we have only one clear intent: they are providing details for a hotel search. So intent = task4_hotels.\n\nWe must output JSON with keys: intent, city, check_in, nights, guests, max_price_per_night, month, preferences, out_of_scope_reason.\n\nWe have city = \"New York\". check_in remains null. nights = 7. guests remains null. max_price_per_night = 200.0 (from previous). month = 7. preferences = \"museums\". out_of_scope_reason = null.\n\nMake sure types: nights positive integer, month integer 1-12, max_price_per_night positive number.\n\nReturn JSON only."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.17643481,
+      "prompt_tokens": 313,
+      "prompt_time": 0.01293568,
+      "completion_tokens": 434,
+      "completion_time": 0.908397492,
+      "total_tokens": 747,
+      "total_time": 0.921333172,
+      "completion_tokens_details": {
+        "reasoning_tokens": 345
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_49bfac06f1",
+    "x_groq": {
+      "id": "req_01m91k3scbehnrzhgekmpzc5pr",
+      "seed": 994374586
+    },
+    "service_tier": "on_demand"
+  }
+}

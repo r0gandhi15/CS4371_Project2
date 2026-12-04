@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-04T22:35:15.568755+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 7,\n  \"guests\": null,\n  \"max_price_per_night\": 200.0,\n  \"month\": 7,\n  \"preferences\": \"museums\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-dd8b857a-c6ab-4070-86b7-0dfd04d7fb09",
+    "object": "chat.completion",
+    "created": 1796423715,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 7,\n  \"guests\": null,\n  \"max_price_per_night\": 200.0,\n  \"month\": 7,\n  \"preferences\": \"museums\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. User asks: \"give me a hotel name to stay in\". That's a request for a hotel recommendation. That corresponds to intent 'task4_hotels' (hotel recommendation). City is New York (already known). Check_in is null (not provided). Nights is 7 (provided). Guests null. max_price_per_night 200.0. month 7. preferences \"museums\". For hotel recommendation, we need to include fields: city, check_in, nights, guests, max_price_per_night, month, preferences. We have those values. The user didn't specify check_in date, guests. So keep null for those. Intent: task4_hotels. out_of_scope_reason null.\n\nReturn JSON with those keys.\n\nCheck that all keys present: intent, city, check_in, nights, guests, max_price_per_night, month, preferences, out_of_scope_reason.\n\nSet out_of_scope_reason null.\n\nThus output."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.168682612,
+      "prompt_tokens": 314,
+      "prompt_time": 0.013708979,
+      "completion_tokens": 288,
+      "completion_time": 0.598767941,
+      "total_tokens": 602,
+      "total_time": 0.61247692,
+      "completion_tokens_details": {
+        "reasoning_tokens": 199
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_69334c0be3",
+    "x_groq": {
+      "id": "req_01m91k51z3e488nqe6eetbztqs",
+      "seed": 2101042110
+    },
+    "service_tier": "on_demand"
+  }
+}

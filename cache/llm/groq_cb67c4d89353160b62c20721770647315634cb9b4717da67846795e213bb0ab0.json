@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-04T22:38:43.949717+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "I\u2019m sorry, but none of the hotels in the data match a check\u2011in of\u202f2026\u201112\u201112 for\u202f4\u202fnights,\u202f3\u202fguests, and a nightly rate\u202f\u2264\u202f200.",
+  "raw_response": {
+    "id": "chatcmpl-b63a3609-91bc-45f4-a5ff-b2bbf2a07e7d",
+    "object": "chat.completion",
+    "created": 1796423923,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "I\u2019m sorry, but none of the hotels in the data match a check\u2011in of\u202f2026\u201112\u201112 for\u202f4\u202fnights,\u202f3\u202fguests, and a nightly rate\u202f\u2264\u202f200.",
+          "reasoning": "We need to answer: user wants cheapest three hotels for check-in Dec 12 2026, nights 4, guests 3, max price per night 200.0. Data shows check_in dates are 2027-03-12, not matching. Also nights=2, guests=2. The request doesn't match any rows. We must only use numbers from CSV. Since no matching hotels, we should respond that no hotels meet criteria. Must use only numbers from CSV if any numbers appear. We can say none found. No invented numbers. Provide concise answer."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.116375665,
+      "prompt_tokens": 1969,
+      "prompt_time": 0.076524095,
+      "completion_tokens": 174,
+      "completion_time": 0.371497313,
+      "total_tokens": 2143,
+      "total_time": 0.448021408,
+      "completion_tokens_details": {
+        "reasoning_tokens": 118
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_c868cf1eaa",
+    "x_groq": {
+      "id": "req_01m91kbdpaee3r4ajtpq5wqm4p",
+      "seed": 84969942
+    },
+    "service_tier": "on_demand"
+  }
+}

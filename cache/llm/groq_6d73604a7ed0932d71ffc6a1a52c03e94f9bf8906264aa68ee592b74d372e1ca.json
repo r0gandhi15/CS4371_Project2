@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-04T22:34:11.244331+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_nearby\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": 200,\n  \"month\": null,\n  \"preferences\": \"museums\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-f73eb42e-e73b-4b36-b735-c6de0fc31b7d",
+    "object": "chat.completion",
+    "created": 1796423651,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_nearby\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": 200,\n  \"month\": null,\n  \"preferences\": \"museums\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. The user asks: \"Which neighbourhood is best to stay in for museums, under $200 a night?\" This is about recommending neighbourhoods (places) near museums, with price constraint. That aligns with task4_nearby? Let's see defined intents: task2_outlook, task4_hotels, task4_nearby, task6_best_month, task8_places, combined, out_of_scope.\n\nTask4_nearby likely about nearby places (neighbourhoods) for certain preferences. Task4_hotels is about hotels. The user wants neighbourhood recommendation, not specific hotels. So intent = task4_nearby.\n\nCity: The assistant covers ONLY New York. So city = \"New York\". Even though user didn't specify, we assume New York.\n\nCheck_in, nights, guests: not provided => null.\n\nmax_price_per_night: $200 => 200 (positive number). So set max_price_per_night = 200.\n\nmonth: null.\n\npreferences: \"museums\" maybe. The user wants museums. So preferences = \"museums\". Could also include \"neighbourhood\". But we set as \"museums\".\n\nout_of_scope_reason: null.\n\nReturn JSON with those fields.\n\nCheck that max_price_per_night is number, not string. Use 200.\n\nThus final JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.202165238,
+      "prompt_tokens": 312,
+      "prompt_time": 0.081488338,
+      "completion_tokens": 363,
+      "completion_time": 0.753200118,
+      "total_tokens": 675,
+      "total_time": 0.834688456,
+      "completion_tokens_details": {
+        "reasoning_tokens": 277
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_4de1d6a1ee",
+    "x_groq": {
+      "id": "req_01m91k32z5emkvg6c72k7mkz8w",
+      "seed": 1549955819
+    },
+    "service_tier": "on_demand"
+  }
+}
