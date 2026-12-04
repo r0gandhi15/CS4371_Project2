@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-03T16:50:26.929045+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "The top ten attractions for a July visit show a range of incident averages and nearby lodging options. The highest\u2011incident sites\u2014Diamond District, Channel Gardens, Top of the Rock, Rockefeller Center and Ramone\u202fAponte\u202fPark\u2014are all in Precinct\u202f18 with an average of\u202f870.33 incidents per month and between\u202f34\u202fand\u202f42 hotels within 1\u202fkm; the cheapest nearby option is the Park Central Hotel New\u202fYork at\u202f$191\u202fper night, with check\u2011in recorded on\u202f2027\u201107\u201112. Attractions in Precinct\u202f22 (Gapstow\u202fBridge, Central\u202fPark\u202fCarousel, Central\u202fPark\u202fZoo, Delacorte\u202fMusical\u202fClock) each average\u202f37.67 incidents per month, have between\u202f7\u202fand\u202f13 hotels within 1\u202fkm, and the lowest nightly rate is\u202f$104\u202fat West\u202fSide\u202fYMCA, also with a check\u2011in date of\u202f2027\u201107\u201112. The Morgan Library\u202f&\u202fMuseum in Precinct\u202f17 averages\u202f337.33 incidents, is served by\u202f21\u202fnearby hotels, and the cheapest nearby stay is Pestana\u202fCR7\u202fTimes\u202fSquare at\u202f$233\u202fper night.\n\nNeighborhood recommendations highlight both activity levels and accommodation affordability. Precinct\u202f10 offers\u202f138\u202fattractions, an average of\u202f394\u202fincidents per month,\u202f2\u202faffordable hotels and a median nightly price of\u202f$264.5; Precinct\u202f1 has\u202f129\u202fattractions,\u202f761\u202faverage incidents,\u202f2\u202faffordable hotels and a median price of\u202f$255. Precinct\u202f18, despite the highest incident average of\u202f870.33, provides\u202f40\u202fattractions,\u202f14\u202faffordable hotels and a median nightly rate of\u202f$265.5. Precinct\u202f20 features\u202f29\u202fattractions,\u202f349.67\u202faverage incidents,\u202f3\u202faffordable hotels and a median price of\u202f$193, while Precinct\u202f109 includes\u202f80\u202fattractions,\u202f958\u202faverage incidents, a single affordable hotel and a median nightly cost of\u202f$171. All neighborhoods list a budget ceiling of\u202f$300 for affordable lodging.",
+  "raw_response": {
+    "id": "chatcmpl-c1ebbe27-e3dc-4770-b99b-caf1beedc9f2",
+    "object": "chat.completion",
+    "created": 1796316626,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The top ten attractions for a July visit show a range of incident averages and nearby lodging options. The highest\u2011incident sites\u2014Diamond District, Channel Gardens, Top of the Rock, Rockefeller Center and Ramone\u202fAponte\u202fPark\u2014are all in Precinct\u202f18 with an average of\u202f870.33 incidents per month and between\u202f34\u202fand\u202f42 hotels within 1\u202fkm; the cheapest nearby option is the Park Central Hotel New\u202fYork at\u202f$191\u202fper night, with check\u2011in recorded on\u202f2027\u201107\u201112. Attractions in Precinct\u202f22 (Gapstow\u202fBridge, Central\u202fPark\u202fCarousel, Central\u202fPark\u202fZoo, Delacorte\u202fMusical\u202fClock) each average\u202f37.67 incidents per month, have between\u202f7\u202fand\u202f13 hotels within 1\u202fkm, and the lowest nightly rate is\u202f$104\u202fat West\u202fSide\u202fYMCA, also with a check\u2011in date of\u202f2027\u201107\u201112. The Morgan Library\u202f&\u202fMuseum in Precinct\u202f17 averages\u202f337.33 incidents, is served by\u202f21\u202fnearby hotels, and the cheapest nearby stay is Pestana\u202fCR7\u202fTimes\u202fSquare at\u202f$233\u202fper night.\n\nNeighborhood recommendations highlight both activity levels and accommodation affordability. Precinct\u202f10 offers\u202f138\u202fattractions, an average of\u202f394\u202fincidents per month,\u202f2\u202faffordable hotels and a median nightly price of\u202f$264.5; Precinct\u202f1 has\u202f129\u202fattractions,\u202f761\u202faverage incidents,\u202f2\u202faffordable hotels and a median price of\u202f$255. Precinct\u202f18, despite the highest incident average of\u202f870.33, provides\u202f40\u202fattractions,\u202f14\u202faffordable hotels and a median nightly rate of\u202f$265.5. Precinct\u202f20 features\u202f29\u202fattractions,\u202f349.67\u202faverage incidents,\u202f3\u202faffordable hotels and a median price of\u202f$193, while Precinct\u202f109 includes\u202f80\u202fattractions,\u202f958\u202faverage incidents, a single affordable hotel and a median nightly cost of\u202f$171. All neighborhoods list a budget ceiling of\u202f$300 for affordable lodging.",
+          "reasoning": "We need to write two short paragraphs summarizing recommendations. Use only numbers from CSV. No invented info. Must be traveler-friendly. Include attractions and neighborhoods. Use numbers exactly. Mention avg monthly incidents, hotels within 1km, cheapest nightly price, etc. Avoid describing precincts as safe/unsafe. Provide factual summary.\n\nParagraph 1: talk about top attractions list. Provide rank, name, precinct, avg monthly incidents, hotels within 1km, cheapest nearby hotel and nightly price, check-in date.\n\nParagraph 2: talk about recommended neighborhoods with attraction count, avg monthly incidents, affordable hotel count, median nightly price, budget.\n\nMake sure only numbers from data. No extra. Use correct formatting.\n\nLet's craft."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.08397281,
+      "prompt_tokens": 742,
+      "prompt_time": 0.185803198,
+      "completion_tokens": 619,
+      "completion_time": 1.29240879,
+      "total_tokens": 1361,
+      "total_time": 1.478211988,
+      "completion_tokens_details": {
+        "reasoning_tokens": 147
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_e5b4e54fbb",
+    "x_groq": {
+      "id": "req_01m8yd0y2we19s3bs59rg018dx",
+      "seed": 1070686343
+    },
+    "service_tier": "on_demand"
+  }
+}
