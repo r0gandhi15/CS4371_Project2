@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T21:01:09.144873+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 3,\n  \"guests\": 3,\n  \"max_price_per_night\": 180.0,\n  \"month\": 7,\n  \"preferences\": \"calmer area\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-988a7b36-4ed9-4dc6-a88b-8ff70043d281",
+    "object": "chat.completion",
+    "created": 1796504469,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 3,\n  \"guests\": 3,\n  \"max_price_per_night\": 180.0,\n  \"month\": 7,\n  \"preferences\": \"calmer area\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. User says \"July\". Previously collected details include month=7 already. The user just says \"July\". Likely they are confirming month? The intent could be task6_best_month? But they already have month. Could be they are providing month. The intent maybe \"task6_best_month\" is about asking best month to travel. But they just say \"July\". Could be they are specifying month for a hotel search (task4_hotels). The context: previously they have city New York, nights 3, guests 3, max_price 180, month 7, preferences calmer area. Now they say \"July\". That likely is confirming month. The intent could be \"task4_hotels\" (search hotels) or \"combined\". The user hasn't asked a question, just says \"July\". Might be they are providing missing month value. The system should fill month=7 (already). Intent? Since they are providing month, maybe the overall task is still hotel search. The appropriate intent could be \"task4_hotels\". But we have no explicit request. The instruction: Return JSON with intent among list. We need to choose appropriate. The user just says \"July\". Could be they are answering a question about best month. But they already have month=7. The best month task would ask \"Which month is best?\" The answer would be a month name, not a request. So maybe the user is responding to a prompt asking \"Which month would you like to travel?\" So the intent is to set month for hotel search. So intent = \"task4_hotels\". We'll fill fields: city \"New York\", check_in null, nights 3, guests 3, max_price_per_night 180.0, month 7, preferences \"calmer area\". Others null.\n\nThus JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.221754762,
+      "prompt_tokens": 308,
+      "prompt_time": 0.015185797,
+      "completion_tokens": 466,
+      "completion_time": 0.965922772,
+      "total_tokens": 774,
+      "total_time": 0.981108569,
+      "completion_tokens_details": {
+        "reasoning_tokens": 376
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_5a93aea882",
+    "x_groq": {
+      "id": "req_01m9405eckewmr66ecc4vv80pv",
+      "seed": 1714751945
+    },
+    "service_tier": "on_demand"
+  }
+}

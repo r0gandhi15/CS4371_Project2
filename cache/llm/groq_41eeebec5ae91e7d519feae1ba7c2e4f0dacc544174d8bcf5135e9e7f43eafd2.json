@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:15:54.347736+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": 2,\n  \"max_price_per_night\": null,\n  \"month\": 1,\n  \"preferences\": \"cheapest\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-d74b82ab-184d-4711-a9c4-0567adfca14e",
+    "object": "chat.completion",
+    "created": 1796498154,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": 2,\n  \"max_price_per_night\": null,\n  \"month\": 1,\n  \"preferences\": \"cheapest\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. User says: \"2 people, no maximum find me the cheapest, next month from today\". They want cheapest hotels? They mention 2 people, no max price, next month from today. That is a request for hotels (cheapest three hotels earlier). Intent likely task4_hotels (search hotels). Could also be combined? They ask for cheapest hotels, not places. So intent = task4_hotels.\n\nCity is New York (already known). check_in: next month from today (today 2026-12-05). Next month is January 2027? \"next month from today\" means month after current month, so January 2027. Need a date? Probably first day of next month: 2027-01-01. But they didn't specify day, just month. Could set check_in null? The spec: we must fill fields we have. We have city, guests=2, max_price_per_night null, month? They said next month from today, so month = 1 (January). Already month is 1 from previous. So month = 1. check_in maybe null because not specific day. The schema includes check_in date. Since not given, set null. nights unknown, set null. preferences maybe \"cheapest\". So preferences = \"cheapest\". Intent task4_hotels.\n\nReturn JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.004755655,
+      "prompt_tokens": 318,
+      "prompt_time": 0.013603549,
+      "completion_tokens": 368,
+      "completion_time": 0.763791827,
+      "total_tokens": 686,
+      "total_time": 0.777395376,
+      "completion_tokens_details": {
+        "reasoning_tokens": 283
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_60e4b492db",
+    "x_groq": {
+      "id": "req_01m93t4r3sef7bhtm6hs28q27j",
+      "seed": 1724447096
+    },
+    "service_tier": "on_demand"
+  }
+}

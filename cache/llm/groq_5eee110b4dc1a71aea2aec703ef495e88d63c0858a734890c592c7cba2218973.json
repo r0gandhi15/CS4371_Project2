@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T22:31:32.138354+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"tasks\": [\"task2_outlook\"],\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": 7,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-aa818466-78ad-4c79-b37a-f69508448837",
+    "object": "chat.completion",
+    "created": 1796509892,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"tasks\": [\"task2_outlook\"],\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": 7,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to output JSON with tasks, city, check_in, nights, guests, max_price_per_night, month, preferences, out_of_scope_reason.\n\nUser asks: \"I\u2019m visiting NYC in July. Which areas had the most reported incidents that month?\" This is a question about incidents in July, which matches task2_outlook (questions about reported incidents, areas with most/fewest incidents, etc). City is New York (NYC). So city: \"New York\". Month: July => month 7. Check_in etc unknown => null. Guests null. max_price_per_night null. preferences null. out_of_scope_reason null.\n\nTasks array should include 'task2_outlook'.\n\nReturn JSON only."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.076380247,
+      "prompt_tokens": 456,
+      "prompt_time": 0.01997326,
+      "completion_tokens": 230,
+      "completion_time": 0.478829118,
+      "total_tokens": 686,
+      "total_time": 0.498802378,
+      "completion_tokens_details": {
+        "reasoning_tokens": 148
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_8655ddce88",
+    "x_groq": {
+      "id": "req_01m945az7te8hbngyp32f0b28v",
+      "seed": 1159097072
+    },
+    "service_tier": "on_demand"
+  }
+}

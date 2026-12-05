@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T22:07:35.082830+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": 7,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The request asks for safety incident statistics, which is outside the scope of the travel assistant.\"\n}",
+  "raw_response": {
+    "id": "chatcmpl-352e39a2-b77c-4f6d-b924-370aa180df85",
+    "object": "chat.completion",
+    "created": 1796508455,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": 7,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The request asks for safety incident statistics, which is outside the scope of the travel assistant.\"\n}",
+          "reasoning": "We need to parse intent. The user asks: \"I\u2019m visiting new york in July. Which areas had the most reported incidents that month?\" This is about safety incidents, not travel booking. The allowed intents: task2_outlook, task4_hotels, task4_nearby, task6_best_month, task8_places, combined, out_of_scope.\n\nThe query is about safety incidents, which is not covered. So out_of_scope. Provide out_of_scope_reason explaining reason.\n\nSet other fields null.\n\nReturn JSON with keys: intent, city, check_in, nights, guests, max_price_per_night, month, preferences, out_of_scope_reason.\n\nIntent: out_of_scope.\n\nCity: \"New York\"? The user mentions New York. But the request is out of scope, but we can still fill city? The instruction: \"Do NOT guess missing fields; set them to null.\" However city is known: they said \"new york\". But is that considered missing? The previous collected details had city null. The user says \"I\u2019m visiting new york in July.\" So city is known. But the instruction says do not guess missing fields; set them to null. But we have info: city is known. Should we fill city? The instruction: \"Return ONLY a single valid JSON object with these exact keys... Do NOT guess missing fields; set them to null.\" Means if we are not sure, set null. Here we are sure city is New York. So we can set city: \"New York\". However the intent is out_of_scope, but we can still provide city. The spec doesn't forbid that. So fill city.\n\nMonth: July => 7. But the request is about incidents, not a travel task. However month is known. Should we fill month? Possibly yes, as it's known. But the request is out_of_scope, but we can still fill known fields. The instruction: \"Do NOT guess missing fields; set them to null.\" Not guess, but we have explicit info. So fill month: 7.\n\nOther fields null.\n\nout_of_scope_reason: \"The request asks for safety incident statistics, which is outside the scope of the travel assistant.\"\n\nReturn JSON.\n\n"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.222596522,
+      "prompt_tokens": 314,
+      "prompt_time": 0.01222253,
+      "completion_tokens": 548,
+      "completion_time": 1.130447658,
+      "total_tokens": 862,
+      "total_time": 1.142670188,
+      "completion_tokens_details": {
+        "reasoning_tokens": 450
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_27194a498a",
+    "x_groq": {
+      "id": "req_01m943z2tde0pax6d0bzvt7m23",
+      "seed": 965634393
+    },
+    "service_tier": "on_demand"
+  }
+}

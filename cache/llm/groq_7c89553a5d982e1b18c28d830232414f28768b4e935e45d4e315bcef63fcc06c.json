@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:10:42.314218+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 2,\n  \"guests\": 2,\n  \"max_price_per_night\": 150.0,\n  \"month\": 7,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"Request about incident statistics is not supported.\"\n}",
+  "raw_response": {
+    "id": "chatcmpl-9e5fdfce-9b7d-452f-a86f-1df6ddf88971",
+    "object": "chat.completion",
+    "created": 1796497842,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 2,\n  \"guests\": 2,\n  \"max_price_per_night\": 150.0,\n  \"month\": 7,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"Request about incident statistics is not supported.\"\n}",
+          "reasoning": "We need to parse intent. The user asks: \"Which areas had the most reported incidents that month?\" That's about incidents, likely safety data. This is not among the defined intents: task2_outlook (maybe outlook?), task4_hotels, task4_nearby, task6_best_month, task8_places, combined, out_of_scope. The request is about incident reports, not covered. So intent should be out_of_scope. City is New York (provided). check_in null, nights 2, guests 2, max_price_per_night 150.0, month null? Actually they mention July, so month = 7. But the request is about incidents, not about travel planning. However we still fill fields from previous details? The instruction: \"Do NOT guess missing fields; set them to null.\" But we have month from user: they said July. That's month info. However the intent is out_of_scope, but we still fill other fields? The spec says return JSON with these exact keys. For out_of_scope, we should include out_of_scope_reason. The other fields should be filled if known? The instruction: \"Do NOT guess missing fields; set them to null.\" We have city known, month known. But is month relevant? The user gave month. So we can fill month=7. But the request is out_of_scope, but we can still provide city and month. Probably we should fill city \"New York\", month 7, others null. out_of_scope_reason: \"Request about incident statistics is not supported.\" Intent: out_of_scope.\n\nThus JSON:\n\n{\n \"intent\":\"out_of_scope\",\n \"city\":\"New York\",\n \"check_in\":null,\n \"nights\":null,\n \"guests\":null,\n \"max_price_per_night\":null,\n \"month\":7,\n \"preferences\":null,\n \"out_of_scope_reason\":\"Request about incident statistics is not supported.\"\n}\n\nCheck that check_in null, nights null (though previous had 2 nights, but not relevant). The instruction says do not guess missing fields; set them to null. Since we have no check_in, set null. Nights we have from previous but the request is not about booking; but we could keep previous? The instruction: \"Do NOT guess missing fields; set them to null.\" We have nights from previous details, but the user didn't ask about nights now. However we have that info from previous collection. Should we include it? The spec likely expects to keep previously collected details unless overwritten. But the user didn't ask about nights. The request is out_of_scope, so maybe we ignore other fields and set null except city and month? The previous details include nights=2, guests=2, max_price_per_night=150.0. Those are known. Should we include them? The instruction says do not guess missing fields; set them to null. But we are not guessing; we have values. However the user didn't ask about them now, but they are known from prior context. Usually we keep them. But the safe approach: include known values. However the request is out_of_scope, maybe we still return known fields. I'd include city and month, and keep other known values? The spec didn't say to clear them. I'd include them as they are known. But the user didn't ask about hotels, so maybe we keep them? The instruction: \"Return ONLY a single valid JSON object with these exact keys\". It doesn't say to clear unrelated fields. So we can fill with known values. So:\n\ncity: \"New York\"\ncheck_in: null\nnights: 2\nguests: 2\nmax_price_per_night: 150.0\nmonth: 7\npreferences: null\n\nYes.\n\nThus final JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.07679467,
+      "prompt_tokens": 321,
+      "prompt_time": 0.013182211,
+      "completion_tokens": 862,
+      "completion_time": 1.800139296,
+      "total_tokens": 1183,
+      "total_time": 1.813321507,
+      "completion_tokens_details": {
+        "reasoning_tokens": 769
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_bb691ea66b",
+    "x_groq": {
+      "id": "req_01m93sv67neepsrdxzazw95wvh",
+      "seed": 1060210803
+    },
+    "service_tier": "on_demand"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:13:33.834464+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": \"2026-12-07\",\n  \"nights\": 3,\n  \"guests\": 2,\n  \"max_price_per_night\": 10000.0,\n  \"month\": 12,\n  \"preferences\": \"near Union Square\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-64405fc6-fcd9-4984-96ef-d087ec7a8aaa",
+    "object": "chat.completion",
+    "created": 1796498013,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": \"2026-12-07\",\n  \"nights\": 3,\n  \"guests\": 2,\n  \"max_price_per_night\": 10000.0,\n  \"month\": 12,\n  \"preferences\": \"near Union Square\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. User says \"Book me something nice in New York.\" This is a booking request, likely task4_hotels (hotel booking). The previous collected details include city, check_in, nights, guests, max_price_per_night, month, preferences. The user wants to book something nice. So intent = task4_hotels. Provide fields: city = \"New York\", check_in = \"2026-12-07\", nights = 3, guests = 2, max_price_per_night = 10000.0, month = 12, preferences = \"near Union Square\". All present. No out_of_scope. Return JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.077323647,
+      "prompt_tokens": 322,
+      "prompt_time": 0.014125479,
+      "completion_tokens": 235,
+      "completion_time": 0.488268809,
+      "total_tokens": 557,
+      "total_time": 0.502394288,
+      "completion_tokens_details": {
+        "reasoning_tokens": 138
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_e5b4e54fbb",
+    "x_groq": {
+      "id": "req_01m93t0f1bexstr9j83kng823j",
+      "seed": 160602483
+    },
+    "service_tier": "on_demand"
+  }
+}

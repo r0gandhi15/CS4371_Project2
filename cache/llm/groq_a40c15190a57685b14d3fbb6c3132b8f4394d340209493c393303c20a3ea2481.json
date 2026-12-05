@@ -1,0 +1,46 @@
+{
+  "retrieved_at": "2026-12-05T19:16:13.479285+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The question about neighbourhood incident trends is unrelated to travel assistance for New York.\"\n}",
+  "raw_response": {
+    "id": "chatcmpl-1a2a0233-a139-48ef-a064-03e490d5d55d",
+    "object": "chat.completion",
+    "created": 1796498173,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The question about neighbourhood incident trends is unrelated to travel assistance for New York.\"\n}",
+          "reasoning": "We need to parse intent. The user asks about neighbourhood incidents rise in December. This is not about travel assistance (hotels, places, best month, etc.) It's out of scope. So intent: out_of_scope. city: New York? The user didn't ask about travel, but we have previously collected city New York. However we should fill fields based on request. Since out_of_scope, we set out_of_scope_reason describing reason. The other fields should be null. According to spec: Return only a single JSON object with exact keys. For out_of_scope, we set out_of_scope_reason string, others null. city maybe null? The spec says city: string or null. Since it's out_of_scope, we could set city null. Probably set all other fields null. Provide reason: \"Query about crime incidents is not within travel assistance scope.\""
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.004351248,
+      "prompt_tokens": 313,
+      "prompt_time": 0.003672647,
+      "completion_tokens": 266,
+      "completion_time": 0.825352947,
+      "total_tokens": 579,
+      "total_time": 0.829025594,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 174
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_60e4b492db",
+    "x_groq": {
+      "id": "req_01m93t5ammev4t0vzmpgsssmrk",
+      "seed": 1903052895
+    },
+    "service_tier": "on_demand"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:16:58.521085+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task8_places\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": 7,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-45920a65-981f-4ba2-82ea-7fa05f5c5d07",
+    "object": "chat.completion",
+    "created": 1796498218,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task8_places\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": 7,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. The user asks: \"What are the best places to visit in NY in July?\" This is about places to visit (tourist attractions) in New York (NY). That's likely intent 'task8_places' (places to visit). Also month is July => month=7. City is NY, but they said \"NY\". Should we set city? The system says covering ONLY New York. City could be \"New York\". So city: \"New York\". The intent: task8_places. month: 7. Others null.\n\nCheck other fields: check_in, nights, guests, max_price_per_night, preferences. Not provided. So null.\n\nReturn JSON with keys in order? Not required but include all keys.\n\nThus:\n\n{\n \"intent\":\"task8_places\",\n \"city\":\"New York\",\n \"check_in\":null,\n \"nights\":null,\n \"guests\":null,\n \"max_price_per_night\":null,\n \"month\":7,\n \"preferences\":null,\n \"out_of_scope_reason\":null\n}\n\n"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.181339839,
+      "prompt_tokens": 308,
+      "prompt_time": 0.016370041,
+      "completion_tokens": 297,
+      "completion_time": 0.619956841,
+      "total_tokens": 605,
+      "total_time": 0.636326882,
+      "completion_tokens_details": {
+        "reasoning_tokens": 216
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_49bfac06f1",
+    "x_groq": {
+      "id": "req_01m93t6ppceemb5zndgqba50am",
+      "seed": 2065155373
+    },
+    "service_tier": "on_demand"
+  }
+}

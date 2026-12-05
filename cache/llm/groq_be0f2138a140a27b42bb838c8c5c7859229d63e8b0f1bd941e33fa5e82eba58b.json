@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:07:13.108758+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 1,\n  \"guests\": 5,\n  \"max_price_per_night\": 1000,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-84b3683a-2ab8-4fc1-8292-44eae77b19f1",
+    "object": "chat.completion",
+    "created": 1796497633,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 1,\n  \"guests\": 5,\n  \"max_price_per_night\": 1000,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. The user says \"change the budget to 1000\". That refers to max_price_per_night. So intent likely task4_hotels (search hotels with budget). Could also be task4_nearby? No, budget is for hotels. So intent = 'task4_hotels'. City is New York (already known). check_in null, nights 1, guests 5, max_price_per_night 1000, month null, preferences null. out_of_scope_reason null.\n\nReturn JSON with those fields.\n\nCheck if any other intent? Could be combined? No, just updating budget. So task4_hotels.\n\nThus output JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.230379987,
+      "prompt_tokens": 307,
+      "prompt_time": 0.013952047,
+      "completion_tokens": 224,
+      "completion_time": 0.468772545,
+      "total_tokens": 531,
+      "total_time": 0.482724592,
+      "completion_tokens_details": {
+        "reasoning_tokens": 139
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_86dc843b12",
+    "x_groq": {
+      "id": "req_01m93smv24epnt415m4wes9wk8",
+      "seed": 1052701837
+    },
+    "service_tier": "on_demand"
+  }
+}

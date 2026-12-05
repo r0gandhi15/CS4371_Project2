@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:17:37.447285+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": 3,\n  \"guests\": null,\n  \"max_price_per_night\": 200.0,\n  \"month\": 6,\n  \"preferences\": \"museums\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-3db141f3-83dc-484c-9195-5e010979f636",
+    "object": "chat.completion",
+    "created": 1796498257,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": 3,\n  \"guests\": null,\n  \"max_price_per_night\": 200.0,\n  \"month\": 6,\n  \"preferences\": \"museums\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. The user says \"3 nights and june\". They previously gave max_price_per_night 200, preferences museums. City is null. They want 3 nights and June. Likely they are asking about best month? Actually they specify month June and nights 3. Could be they want to know about hotels? The intent categories: task2_outlook, task4_hotels, task4_nearby, task6_best_month, task8_places, combined, out_of_scope.\n\n\"3 nights and june\" seems like they are providing details for a hotel booking (nights) and month maybe for best month? Could be they want to know best month to visit? But they already specify June. Maybe they want to know about hotels in June for 3 nights. That aligns with task4_hotels (search hotels). So intent likely task4_hotels.\n\nWe need to fill fields: city null (since not provided), check_in null (not provided), nights 3, guests null (not provided), max_price_per_night 200.0 (from previous), month 6 (June), preferences \"museums\". However preferences maybe not needed for hotels but we keep as given.\n\nReturn JSON with those values, others null as appropriate.\n\nCheck intent: task4_hotels.\n\nThus output JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.585758489,
+      "prompt_tokens": 307,
+      "prompt_time": 0.017646679,
+      "completion_tokens": 360,
+      "completion_time": 0.747894524,
+      "total_tokens": 667,
+      "total_time": 0.765541203,
+      "completion_tokens_details": {
+        "reasoning_tokens": 273
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_86dc843b12",
+    "x_groq": {
+      "id": "req_01m93t7w6te1ws8secrn28xgeb",
+      "seed": 2114765034
+    },
+    "service_tier": "on_demand"
+  }
+}

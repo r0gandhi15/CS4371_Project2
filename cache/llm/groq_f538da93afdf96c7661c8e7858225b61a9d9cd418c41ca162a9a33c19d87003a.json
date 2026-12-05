@@ -1,0 +1,46 @@
+{
+  "retrieved_at": "2026-12-05T19:13:42.263380+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-c1c24bc1-17e9-4410-9952-2eb1a53e930c",
+    "object": "chat.completion",
+    "created": 1796498022,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. User says \"Book me something nice in New York.\" That's a request to book a hotel? Could be task4_hotels (hotel booking). Intent categories: task2_outlook (maybe weather outlook), task4_hotels (hotel booking), task4_nearby (nearby places?), task6_best_month (best month to visit), task8_places (places to visit), combined, out_of_scope.\n\nUser wants to \"Book me something nice in New York.\" That's a hotel booking request. So intent = task4_hotels.\n\nWe have city = \"New York\". check_in, nights, guests, max_price_per_night, month, preferences unknown => null.\n\nout_of_scope_reason null.\n\nReturn JSON with those fields.\n\n"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.223494614,
+      "prompt_tokens": 304,
+      "prompt_time": 0.002910499,
+      "completion_tokens": 237,
+      "completion_time": 0.713570574,
+      "total_tokens": 541,
+      "total_time": 0.716481073,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 156
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_4a7bb72c24",
+    "x_groq": {
+      "id": "req_01m93t0pz2e1ts5hve01nfw1c0",
+      "seed": 383760638
+    },
+    "service_tier": "on_demand"
+  }
+}

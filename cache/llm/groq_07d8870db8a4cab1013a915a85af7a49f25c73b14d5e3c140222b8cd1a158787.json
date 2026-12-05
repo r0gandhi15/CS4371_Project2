@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:17:00.581003+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "**Top July attractions (all marked \u201crecommended = True\u201d)**\n\n| Rank | Attraction | Avg\u202fmonthly\u202fincidents | Score |\n|------|------------|----------------------|-------|\n| 1 | Gapstow Bridge | 37.67 | 0.77745 |\n| 2 | Diamond District | 870.33 | 0.757599 |\n| 3 | Central\u202fPark\u202fCarousel | 37.67 | 0.75745 |\n| 4 | The\u202fMorgan\u202fLibrary\u202f&\u202fMuseum | 337.33 | 0.754062 |\n| 5 | Channel\u202fGardens | 870.33 | 0.737599 |\n\nThese sites are the highest\u2011ranked, recommended attractions for July. Enjoy your visit!",
+  "raw_response": {
+    "id": "chatcmpl-9b7351c6-ff0d-4cad-9982-16b38464b303",
+    "object": "chat.completion",
+    "created": 1796498220,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "**Top July attractions (all marked \u201crecommended = True\u201d)**\n\n| Rank | Attraction | Avg\u202fmonthly\u202fincidents | Score |\n|------|------------|----------------------|-------|\n| 1 | Gapstow Bridge | 37.67 | 0.77745 |\n| 2 | Diamond District | 870.33 | 0.757599 |\n| 3 | Central\u202fPark\u202fCarousel | 37.67 | 0.75745 |\n| 4 | The\u202fMorgan\u202fLibrary\u202f&\u202fMuseum | 337.33 | 0.754062 |\n| 5 | Channel\u202fGardens | 870.33 | 0.737599 |\n\nThese sites are the highest\u2011ranked, recommended attractions for July. Enjoy your visit!",
+          "reasoning": "We need to answer: best places to visit in NY in July. Use only numbers from CSV. Must not invent. Provide list of top attractions (maybe top 5) with their names. Use numbers like rank, maybe score? Must use only numbers that appear verbatim. So we can list attractions with their rank numbers and maybe score. Must not add any other numbers. Also describe responsibly.\n\nWe have top 10 attractions list with rank 1-10. Provide maybe top 5 recommended attractions (recommended column True). All have recommended True. Provide their names and maybe score. Use numbers: rank, avg_monthly_incidents, score, etc. Must not add any other numbers.\n\nWe can say: For July, the following attractions are recommended (True) and have high scores:\n\n- Rank 1: Gapstow Bridge \u2013 score 0.77745, avg monthly incidents 37.67\n- Rank 2: Diamond District \u2013 score 0.757599, avg monthly incidents 870.33\n- Rank 3: Central Park Carousel \u2013 score 0.75745, avg monthly incidents 37.67\n- Rank 4: The Morgan Library & Museum \u2013 score 0.754062, avg monthly incidents 337.33\n- Rank 5: Channel Gardens \u2013 score 0.737599, avg monthly incidents 870.33\n\nAll numbers are from CSV. Ensure we only use numbers verbatim. Provide concise answer.\n\nCheck numbers: For each row, avg_monthly_incidents column: row1 37.67, row2 870.33, row3 37.67, row4 337.33, row5 870.33, row6 37.67, row7 37.67, row8 870.33, row9 870.33, row10 870.33. Score column: row1 0.77745, row2 0.757599, row3 0.75745, row4 0.754062, row5 0.737599, row6 0.73745, row7 0.73745, row8 0.730932, row9 0.724266, row10 0.704266.\n\nWe can include top 5 by rank. Provide also maybe recommended month July True.\n\nWe must not add any other numbers like dates? Dates are not numbers? They contain numbers but maybe okay? Safer to avoid. Use only numbers from CSV. Dates are numbers but maybe considered. Safer to avoid.\n\nAnswer concise."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.223630336,
+      "prompt_tokens": 2451,
+      "prompt_time": 0.170444241,
+      "completion_tokens": 700,
+      "completion_time": 1.459518471,
+      "total_tokens": 3151,
+      "total_time": 1.629962712,
+      "completion_tokens_details": {
+        "reasoning_tokens": 532
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_86dc843b12",
+    "x_groq": {
+      "id": "req_01m93t6qnneaj864714mfspcgq",
+      "seed": 529973475
+    },
+    "service_tier": "on_demand"
+  }
+}

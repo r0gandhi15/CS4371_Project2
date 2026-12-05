@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T22:05:35.478058+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The request is about Chicago, but the assistant only covers New York.\"\n}",
+  "raw_response": {
+    "id": "chatcmpl-c18528aa-624d-452c-8d1d-9ae5d0b94ac4",
+    "object": "chat.completion",
+    "created": 1796508335,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The request is about Chicago, but the assistant only covers New York.\"\n}",
+          "reasoning": "We need to parse intent. The user wants info about Chicago, not New York. The system only covers New York. So out_of_scope. Provide intent out_of_scope, city null? The city is Chicago, but out_of_scope. According to spec, we must set city string or null. Since it's out of scope, maybe city null. out_of_scope_reason should explain. Also other fields null.\n\nReturn JSON with keys. Intent: out_of_scope. city: null. check_in: null, nights: null, guests: null, max_price_per_night: null, month: null, preferences: null, out_of_scope_reason: \"The request is about Chicago, but the assistant only covers New York.\"\n\n"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.138138817,
+      "prompt_tokens": 344,
+      "prompt_time": 0.014168936,
+      "completion_tokens": 238,
+      "completion_time": 0.497090549,
+      "total_tokens": 582,
+      "total_time": 0.511259485,
+      "completion_tokens_details": {
+        "reasoning_tokens": 147
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_f640395b96",
+    "x_groq": {
+      "id": "req_01m943veneeba98k28gxw1q23g",
+      "seed": 1524841368
+    },
+    "service_tier": "on_demand"
+  }
+}

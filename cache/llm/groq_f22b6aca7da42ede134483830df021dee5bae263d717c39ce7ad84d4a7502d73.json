@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:12:48.782099+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": \"2026-12-07\",\n  \"nights\": 3,\n  \"guests\": 2,\n  \"max_price_per_night\": 10000,\n  \"month\": 12,\n  \"preferences\": \"near Union Square\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-2b381df0-2d87-444d-975d-a36f7c7ba74a",
+    "object": "chat.completion",
+    "created": 1796497968,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": \"2026-12-07\",\n  \"nights\": 3,\n  \"guests\": 2,\n  \"max_price_per_night\": 10000,\n  \"month\": 12,\n  \"preferences\": \"near Union Square\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse user intent. The user says: \"2 guests, budget of 10000\". Previously collected details include city New York, check_in 2026-12-07, nights 3, month 12, preferences \"near Union Square\". Now they provide guests=2, max_price_per_night=10000? Actually budget of 10000 likely total budget? But field is max_price_per_night. Could interpret as max_price_per_night = 10000 (per night). Probably they intend total budget but we map to max_price_per_night. So we fill guests=2, max_price_per_night=10000. The intent? Could be task4_hotels (search hotels). The user is providing details for hotel search: guests, budget. So intent likely task4_hotels. City is New York already known. Check_in, nights, month already known. Preferences maybe \"near Union Square\". Already present. So we output JSON with those fields. Ensure we include all keys. Intent: task4_hotels. city: \"New York\". check_in: \"2026-12-07\". nights: 3. guests: 2. max_price_per_night: 10000. month: 12. preferences: \"near Union Square\". out_of_scope_reason: null.\n\nCheck that max_price_per_night is positive number; 10000 is fine.\n\nReturn JSON only."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.154075926,
+      "prompt_tokens": 318,
+      "prompt_time": 0.037758974,
+      "completion_tokens": 389,
+      "completion_time": 0.805428113,
+      "total_tokens": 707,
+      "total_time": 0.843187087,
+      "completion_tokens_details": {
+        "reasoning_tokens": 294
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_02b0d31eca",
+    "x_groq": {
+      "id": "req_01m93sz2gye1zs36yg23ra3amj",
+      "seed": 1906404244
+    },
+    "service_tier": "on_demand"
+  }
+}

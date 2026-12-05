@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:18:20.351210+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": 3,\n  \"guests\": 2,\n  \"max_price_per_night\": 200.0,\n  \"month\": 6,\n  \"preferences\": \"museums\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-aa685db6-6bfa-43e4-8985-91db7d4fdea9",
+    "object": "chat.completion",
+    "created": 1796498300,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": 3,\n  \"guests\": 2,\n  \"max_price_per_night\": 200.0,\n  \"month\": 6,\n  \"preferences\": \"museums\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. User says \"june\". Previously collected details include nights 3, guests 2, max_price_per_night 200, month 6, preferences museums. City null, check_in null. Latest user message: \"june\". Likely they are specifying month. Intent could be task6_best_month (best month to visit). But they already gave month=6. However they just said \"june\". Could be they are confirming month for best month? Or they might be asking about something else. The system expects to output JSON with intent determined. The user only says \"june\". That is ambiguous. Could be they are specifying month for a hotel search (task4_hotels) or for best month (task6_best_month). Since they gave month earlier, maybe they are confirming month for best month? The intent \"task6_best_month\" expects month? Actually task6_best_month likely asks for best month to visit based on preferences. The user says \"june\". That could be them providing month for something else. But the only field that matches is month. The intent could be \"task6_best_month\" if they are asking which month is best, but they gave month. Hmm.\n\nGiven the limited info, maybe the user is just providing month value for a request. The system should interpret as they are specifying month for a request, but we need to decide intent. Since they only said \"june\", likely they are answering a question about which month they'd like to travel. That would be part of a hotel search (task4_hotels) or maybe a combined request. But we have no other context. The safest is to set intent to \"combined\"? No, combined is for multiple intents.\n\nProbably the user is providing month for best month query? Actually best month query would not need month input; they'd ask \"what is the best month\". So not that.\n\nThus likely they are specifying month for a hotel search. So intent could be task4_hotels (search hotels). That requires city, check_in, nights, guests, max_price_per_night. Month is not needed. But they gave month anyway.\n\nAlternatively task4_nearby (nearby places) also not month.\n\nGiven they only said \"june\", maybe they are answering a question about month for best month. But they gave month=6 earlier. So maybe they are confirming month for best month? Not sure.\n\nThe instruction: \"Do NOT guess missing fields; set them to null.\" So we must output JSON with fields as we have. City null, check_in null, nights 3, guests 2, max_price_per_night 200, month 6, preferences museums. Intent? Could be \"task6_best_month\"? That intent expects month? Actually best month doesn't need month input; it's output. But we have month already, maybe they are specifying month they are interested in? That seems odd.\n\nMaybe the user is just saying \"june\" as a response to a question about which month they'd like to travel. That would be part of a hotel search (task4_hotels). So intent = task4_hotels.\n\nThus output JSON with intent \"task4_hotels\". City null, check_in null, nights 3, guests 2, max_price_per_night 200, month 6, preferences museums, out_of_scope_reason null.\n\nLet's do that."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.081367621,
+      "prompt_tokens": 306,
+      "prompt_time": 0.014163468,
+      "completion_tokens": 784,
+      "completion_time": 1.632312696,
+      "total_tokens": 1090,
+      "total_time": 1.646476164,
+      "completion_tokens_details": {
+        "reasoning_tokens": 696
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_93703442d9",
+    "x_groq": {
+      "id": "req_01m93t95p0ej3v95qq5wvytep0",
+      "seed": 244339656
+    },
+    "service_tier": "on_demand"
+  }
+}

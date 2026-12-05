@@ -56,7 +56,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--check-in", required=True)      # e.g. 2027-03-12 (future, within ~11 months)
     ap.add_argument("--nights", type=int, default=2)
-    ap.add_argument("--guests", type=int, default=2)
+    ap.add_argument("--guests", type=int, default=1)
     ap.add_argument("--budget", type=float, default=250)
     ap.add_argument("--hotels", type=int, default=80)  # use e.g. 20 for a fast live demo
     ap.add_argument("--offline", action="store_true")  # force cache only

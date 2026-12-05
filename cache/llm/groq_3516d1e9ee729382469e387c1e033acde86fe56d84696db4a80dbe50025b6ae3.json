@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T22:05:54.133337+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"combined\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 3,\n  \"guests\": 1,\n  \"max_price_per_night\": 180,\n  \"month\": 7,\n  \"preferences\": \"calmer area\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-8fb2d642-149e-4f68-9c2f-6abad771dcdf",
+    "object": "chat.completion",
+    "created": 1796508354,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"combined\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 3,\n  \"guests\": 1,\n  \"max_price_per_night\": 180,\n  \"month\": 7,\n  \"preferences\": \"calmer area\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. The user asks: \"Which areas had more reported incidents in July, what is the cheapest hotel in a calmer area, and what other hotels nearby fit my budget?\" This is about safety incidents (outlook) and hotels. That's multiple tasks: task2_outlook (incidents) and task4_hotels (cheapest hotel) and task4_nearby (other hotels). The required output must be a single JSON with one intent. There's an intent 'combined' for multiple? The list includes 'combined'. So we should set intent: 'combined'. City: \"New York\". check_in: null? They said three nights in July, but not specific date. So check_in null. nights: 3. guests: 1 (alone). max_price_per_night: 180. month: 7. preferences: maybe \"calmer area\" but that's a preference. Could set preferences: \"calmer area\". out_of_scope_reason null.\n\nThus JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.194843279,
+      "prompt_tokens": 345,
+      "prompt_time": 0.016942425,
+      "completion_tokens": 290,
+      "completion_time": 0.607890055,
+      "total_tokens": 635,
+      "total_time": 0.62483248,
+      "completion_tokens_details": {
+        "reasoning_tokens": 205
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_a4be3b0989",
+    "x_groq": {
+      "id": "req_01m943w0rbea88ry6whadr2pc8",
+      "seed": 848257165
+    },
+    "service_tier": "on_demand"
+  }
+}

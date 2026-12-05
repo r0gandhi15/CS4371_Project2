@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T21:01:15.387129+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": \"2026-07-12\",\n  \"nights\": 3,\n  \"guests\": 3,\n  \"max_price_per_night\": 180.0,\n  \"month\": 7,\n  \"preferences\": \"calmer area\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-e7b206e5-b657-42b4-b3bd-08505a01a6c2",
+    "object": "chat.completion",
+    "created": 1796504475,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": \"2026-07-12\",\n  \"nights\": 3,\n  \"guests\": 3,\n  \"max_price_per_night\": 180.0,\n  \"month\": 7,\n  \"preferences\": \"calmer area\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. User says \"July 12\". Likely they are providing a date? The previous collected details have check_in null, month 7, etc. The user says \"July 12\". Could be they are specifying check-in date July 12. So intent maybe task2_outlook? Actually tasks: task2_outlook maybe about outlook? Not sure. Let's infer: The user is giving a date, likely check-in date. So we need to fill check_in with \"2026-07-12\"? Today's date is 2026-12-05, but July 12 would be in past relative to today. However maybe they refer to July 12 of next year? Not clear. But we must not guess missing fields beyond given. The user only says \"July 12\". That could be check_in date. So we set check_in to \"2026-07-12\"? But that is past. Could be they want month 7 already set. The intent maybe task2_outlook? Actually task2_outlook maybe about outlook for travel? Not sure. The user is providing a date, not a request. Could be they are giving missing check_in. So intent maybe combined? The user hasn't asked a question. Might be out_of_scope? But they gave a date, which is a piece of info. The system expects to output JSON with intent. We need to infer intent based on user providing check-in date. Likely the overall task is to book hotels (task4_hotels). The user gave check_in date. So intent could be task4_hotels. Let's choose task4_hotels.\n\nSet city: \"New York\" (already known). check_in: \"2026-07-12\". nights: 3 (from previous). guests: 3. max_price_per_night: 180.0. month: 7 (already). preferences: \"calmer area\". Others null.\n\nReturn JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.141006003,
+      "prompt_tokens": 310,
+      "prompt_time": 0.098652327,
+      "completion_tokens": 498,
+      "completion_time": 1.031692891,
+      "total_tokens": 808,
+      "total_time": 1.130345218,
+      "completion_tokens_details": {
+        "reasoning_tokens": 402
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_fe269835c7",
+    "x_groq": {
+      "id": "req_01m9405mdae7yvzybyg8fkng4c",
+      "seed": 1570316072
+    },
+    "service_tier": "on_demand"
+  }
+}

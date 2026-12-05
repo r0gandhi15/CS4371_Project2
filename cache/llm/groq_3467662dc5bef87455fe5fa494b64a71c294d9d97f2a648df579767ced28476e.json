@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:12:39.252479+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"combined\",\n  \"city\": \"New York\",\n  \"check_in\": \"2026-12-07\",\n  \"nights\": 3,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": \"near Union Square\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-ce82bd1e-21bf-4d27-8b44-a92e8c5c8d78",
+    "object": "chat.completion",
+    "created": 1796497959,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"combined\",\n  \"city\": \"New York\",\n  \"check_in\": \"2026-12-07\",\n  \"nights\": 3,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": \"near Union Square\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. The user wants a hotel near Union Square for three nights next weekend and show cheaper ones nearby. This is about hotels, with location near Union Square, three nights, next weekend (date?). Need to infer check_in date? Next weekend relative to today 2026-12-05 (Monday). Next weekend would be Saturday Dec 7? Actually weekend is Saturday and Sunday. Next weekend likely Saturday Dec 7, 2026. So check_in could be 2026-12-07. Nights = 3. City is New York (NYC). The user wants cheaper ones nearby, so maybe intent task4_nearby? Let's see defined intents: task4_hotels (search hotels), task4_nearby (search nearby cheaper hotels). The request includes both: find hotel near Union Square for three nights next weekend and show cheaper ones nearby. Could be combined? There's 'combined' intent. Probably combined because includes both primary hotel search and cheaper nearby options. The spec: combined likely for multiple tasks. So we set intent: \"combined\". City: \"New York\". check_in: \"2026-12-07\". nights: 3. guests: not specified -> null. max_price_per_night: not specified -> null. month: null. preferences: maybe \"near Union Square\". But preferences field is for preferences; we could put \"near Union Square\". However we have location already. Might set preferences null. The spec says do not guess missing fields; set them to null. But preferences could be considered given: \"near Union Square\". That's a location preference. Might be considered a preference. I'd include it. But is that \"guessing\"? It's explicitly mentioned. So set preferences: \"near Union Square\". max_price_per_night null. out_of_scope_reason null.\n\nReturn JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.076767642,
+      "prompt_tokens": 315,
+      "prompt_time": 0.013211684,
+      "completion_tokens": 465,
+      "completion_time": 0.960810888,
+      "total_tokens": 780,
+      "total_time": 0.974022572,
+      "completion_tokens_details": {
+        "reasoning_tokens": 377
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_9241e9962b",
+    "x_groq": {
+      "id": "req_01m93sys7ve7wt8vyqrdd5srcw",
+      "seed": 392109143
+    },
+    "service_tier": "on_demand"
+  }
+}

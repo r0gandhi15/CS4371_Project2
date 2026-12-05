@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:07:29.493020+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "The months flagged as **recommended** are:\n\n- **September** (month\u202f9) \u2013 avg. temperature\u202f69.44\u202f\u00b0F, reported incidents\u202f46,583.0  \n- **June** (month\u202f6) \u2013 avg. temperature\u202f70.446\u202f\u00b0F, reported incidents\u202f48,235.0  \n- **February** (month\u202f2) \u2013 avg. temperature\u202f37.070423\u202f\u00b0F, reported incidents\u202f40,365.0  \n\nThese three months are the top\u2011ranked options for a short visit.",
+  "raw_response": {
+    "id": "chatcmpl-3c0fb989-b404-474b-9857-672b90a43bd1",
+    "object": "chat.completion",
+    "created": 1796497649,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The months flagged as **recommended** are:\n\n- **September** (month\u202f9) \u2013 avg. temperature\u202f69.44\u202f\u00b0F, reported incidents\u202f46,583.0  \n- **June** (month\u202f6) \u2013 avg. temperature\u202f70.446\u202f\u00b0F, reported incidents\u202f48,235.0  \n- **February** (month\u202f2) \u2013 avg. temperature\u202f37.070423\u202f\u00b0F, reported incidents\u202f40,365.0  \n\nThese three months are the top\u2011ranked options for a short visit.",
+          "reasoning": "We need to answer: best month to visit New York with budget 1500 for 5 people staying 1 day. The CSV provides recommended months (True). There are two rows with recommended True: rank 1 September, rank 2 June, rank 3 February. Need to consider budget: max_price_per_night is 1000, but budget total is 1500 for 5 people for 1 night. That implies per night cost per person maybe 300? But we cannot calculate. We must only use numbers from CSV. We can mention months with recommended True. Also maybe note avg_monthly_incidents numbers. Provide concise answer.\n\nWe must not invent numbers. Use numbers verbatim: month numbers 9,6,2; month_name September, June, February; avg_temperature_f values 69.44, 70.446, 37.070423; avg_monthly_incidents 46583.0, 48235.0, 40365.0. Also maybe mention score values.\n\nAnswer: best months are September, June, February. Provide brief reasoning: recommended True and lower incidents? Actually February has lowest incidents 40365.0. Provide that.\n\nWe must not use words like dangerous. Use \"reported incidents\". Provide concise answer."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.076771208,
+      "prompt_tokens": 739,
+      "prompt_time": 0.034222247,
+      "completion_tokens": 384,
+      "completion_time": 0.790953761,
+      "total_tokens": 1123,
+      "total_time": 0.825176008,
+      "completion_tokens_details": {
+        "reasoning_tokens": 263
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_9241e9962b",
+    "x_groq": {
+      "id": "req_01m93snawrevj8cna79xfecept",
+      "seed": 1601369400
+    },
+    "service_tier": "on_demand"
+  }
+}

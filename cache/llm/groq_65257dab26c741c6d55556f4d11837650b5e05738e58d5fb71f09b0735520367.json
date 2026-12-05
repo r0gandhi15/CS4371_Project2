@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:11:01.183723+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The request for safety incident statistics is outside the scope of this travel assistant.\"\n}",
+  "raw_response": {
+    "id": "chatcmpl-6556633f-65fd-403b-a77a-94abc2f5a546",
+    "object": "chat.completion",
+    "created": 1796497861,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The request for safety incident statistics is outside the scope of this travel assistant.\"\n}",
+          "reasoning": "We need to parse intent. The user asks: \"I\u2019m visiting NY in July. Which areas had the most reported incidents that month?\" This is about safety incidents, not travel booking. The allowed intents: task2_outlook, task4_hotels, task4_nearby, task6_best_month, task8_places, combined, out_of_scope.\n\nThe query is about safety incidents, which is not covered. So out_of_scope. Provide out_of_scope_reason describing why. City is New York (NY). But we only set fields we know? The instruction: Return ONLY a single valid JSON object with these exact keys. For out_of_scope, we should set other fields to null. city maybe null? The user mentions NY, but it's out of scope. The spec says do NOT guess missing fields; set them to null. Since city is not needed for out_of_scope? Probably set city null. Provide out_of_scope_reason: \"Safety incident data is not within the scope of the travel assistant.\""
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.146524284,
+      "prompt_tokens": 313,
+      "prompt_time": 0.014087718,
+      "completion_tokens": 298,
+      "completion_time": 0.627835726,
+      "total_tokens": 611,
+      "total_time": 0.641923444,
+      "completion_tokens_details": {
+        "reasoning_tokens": 206
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_fe269835c7",
+    "x_groq": {
+      "id": "req_01m93svst0em9bkc0dqhcm7ke3",
+      "seed": 1946758243
+    },
+    "service_tier": "on_demand"
+  }
+}

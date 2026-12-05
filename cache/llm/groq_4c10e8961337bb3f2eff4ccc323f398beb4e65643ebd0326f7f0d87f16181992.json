@@ -1,0 +1,46 @@
+{
+  "retrieved_at": "2026-12-05T19:18:14.515831+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": null,\n  \"check_in\": \"2026-06-12\",\n  \"nights\": 3,\n  \"guests\": 2,\n  \"max_price_per_night\": 200.0,\n  \"month\": 6,\n  \"preferences\": \"museums\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-fdb62860-9e9f-47df-9310-8560d70256f6",
+    "object": "chat.completion",
+    "created": 1796498294,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": null,\n  \"check_in\": \"2026-06-12\",\n  \"nights\": 3,\n  \"guests\": 2,\n  \"max_price_per_night\": 200.0,\n  \"month\": 6,\n  \"preferences\": \"museums\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse user intent. The user says \"June 12\". Previously collected details include nights=3, guests=2, max_price_per_night=200, month=6, preferences=museums, city null, check_in null. The latest user message \"June 12\" likely indicates a check-in date? Could be they are providing a date. The date June 12 (presumably June 12 of the travel month). Since month already 6 (June). So check_in likely \"2026-06-12\". The intent? Could be they are specifying check-in date for a hotel search (task4_hotels). The user hasn't asked a question but provided a date. The system expects to output JSON with appropriate intent. The user is giving a date, likely they are continuing a hotel booking task. The intent could be task4_hotels (search hotels). Or maybe task2_outlook (outlook for travel). But given they gave check-in date, likely hotel search. So intent: task4_hotels.\n\nWe need to fill fields: city remains null (since not provided). check_in: \"2026-06-12\". nights: 3 (from previous). guests: 2. max_price_per_night: 200.0. month: 6 (maybe redundant). preferences: \"museums\". Others null.\n\nReturn JSON.\n\n"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.222056089,
+      "prompt_tokens": 308,
+      "prompt_time": 0.002692073,
+      "completion_tokens": 378,
+      "completion_time": 0.794687433,
+      "total_tokens": 686,
+      "total_time": 0.797379506,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 284
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_27194a498a",
+    "x_groq": {
+      "id": "req_01m93t90nvezsadyes173zrtvz",
+      "seed": 875497898
+    },
+    "service_tier": "on_demand"
+  }
+}

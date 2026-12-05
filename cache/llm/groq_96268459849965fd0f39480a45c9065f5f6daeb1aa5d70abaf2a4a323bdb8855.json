@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:10:11.900633+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task6_best_month\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 2,\n  \"guests\": 2,\n  \"max_price_per_night\": 150.0,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-a9a19e69-e06f-4264-84cb-d41e05e169bb",
+    "object": "chat.completion",
+    "created": 1796497811,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task6_best_month\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 2,\n  \"guests\": 2,\n  \"max_price_per_night\": 150.0,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. User says \"Find the cheapest month\". That corresponds to task6_best_month (best month). So intent = 'task6_best_month'. City is New York (provided). month is null (we're asking for best month). check_in, nights, guests, max_price_per_night, preferences are null (unless already known? We have check_in null, nights 2, guests 2, max_price_per_night 150.0. But the user is asking cheapest month, likely we need month suggestion, not booking details. Should we keep existing values? The instruction: Do NOT guess missing fields; set them to null. But we have existing details from previous context. The user wants cheapest month, we have city known, other fields maybe irrelevant. Should we include them as null? The spec: Return JSON with these exact keys. If we have known values, we can fill them. But \"Do NOT guess missing fields; set them to null.\" Means if not provided, set null. We have values for nights, guests, max_price_per_night. Those are known from previous. Should we include them? Probably yes, because they are known. The user didn't ask about them, but they are part of the data. The instruction says \"Do NOT guess missing fields\". Not that we must null everything else. So we can fill known values. So:\n\nintent: task6_best_month\ncity: \"New York\"\ncheck_in: null\nnights: 2\nguests: 2\nmax_price_per_night: 150.0\nmonth: null\npreferences: null\nout_of_scope_reason: null\n\nReturn JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.205075904,
+      "prompt_tokens": 307,
+      "prompt_time": 0.070443233,
+      "completion_tokens": 430,
+      "completion_time": 0.898418343,
+      "total_tokens": 737,
+      "total_time": 0.968861576,
+      "completion_tokens_details": {
+        "reasoning_tokens": 344
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_64b2f1c926",
+    "x_groq": {
+      "id": "req_01m93st96zeykv2p2ns6dwnm3m",
+      "seed": 238551810
+    },
+    "service_tier": "on_demand"
+  }
+}
