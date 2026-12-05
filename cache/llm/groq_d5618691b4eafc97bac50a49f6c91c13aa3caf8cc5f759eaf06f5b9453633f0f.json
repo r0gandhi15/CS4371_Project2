@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T22:35:34.291665+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"tasks\": [\"task2_outlook\"],\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": 4,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-fd7ccf58-d077-4170-8d21-a3dab60e3cc0",
+    "object": "chat.completion",
+    "created": 1796510134,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"tasks\": [\"task2_outlook\"],\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": 4,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to output JSON with tasks, city, check_in, nights, guests, max_price_per_night, month, preferences, out_of_scope_reason.\n\nUser asks: \"I\u2019m visiting NYC in April. Which areas had the most reported incidents that month?\" This is a question about incidents in a month, so task2_outlook. City is New York (NYC). month is April => month 4. check_in etc unknown => null. guests null, etc. preferences null. out_of_scope_reason null.\n\nThus tasks array includes 'task2_outlook'.\n\nReturn JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.227581234,
+      "prompt_tokens": 456,
+      "prompt_time": 0.049767422,
+      "completion_tokens": 202,
+      "completion_time": 0.425323325,
+      "total_tokens": 658,
+      "total_time": 0.475090747,
+      "completion_tokens_details": {
+        "reasoning_tokens": 120
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_c3da0d4bb9",
+    "x_groq": {
+      "id": "req_01m945jbfcezn8x55fvzs8g15b",
+      "seed": 1423890480
+    },
+    "service_tier": "on_demand"
+  }
+}

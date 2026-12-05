@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T22:34:44.210042+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"tasks\": [\"task4_hotels\"],\n  \"city\": \"New York\",\n  \"check_in\": \"2027-03-12\",\n  \"nights\": 2,\n  \"guests\": 2,\n  \"max_price_per_night\": 150,\n  \"month\": 3,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-6f6038e7-f3d8-4f53-9f74-18f37d86a439",
+    "object": "chat.completion",
+    "created": 1796510084,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"tasks\": [\"task4_hotels\"],\n  \"city\": \"New York\",\n  \"check_in\": \"2027-03-12\",\n  \"nights\": 2,\n  \"guests\": 2,\n  \"max_price_per_night\": 150,\n  \"month\": 3,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse request. City: NYC (New York City). So city = \"New York\". check_in: \"12 March\". Today is 2026-12-05. 12 March likely refers to 2027-03-12? Since March of next year? Usually if month is earlier than current month, assume next year. So 2027-03-12. nights: two nights. guests: two adults => guests = 2. max_price_per_night: under $150 => 150. month: maybe not needed, but could set month = 3 (March). preferences: maybe \"cheapest hotel\". tasks: includes task4_hotels (finding/comparing hotels, prices, cheapest hotel). Also maybe task4_nearby not needed. So tasks array: [\"task4_hotels\"].\n\ncity: \"New York\". check_in: \"2027-03-12\". nights: 2. guests: 2. max_price_per_night: 150. month: 3. preferences: null? Could set preferences: \"cheapest hotel\". But preferences field is for extra preferences; we could set null as not required. But we have a request for cheapest hotel, that's captured by task. Could set preferences null.\n\nout_of_scope: false, so out_of_scope_reason null.\n\nReturn JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.13836436,
+      "prompt_tokens": 460,
+      "prompt_time": 0.018795825,
+      "completion_tokens": 368,
+      "completion_time": 0.762894287,
+      "total_tokens": 828,
+      "total_time": 0.781690112,
+      "completion_tokens_details": {
+        "reasoning_tokens": 277
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_8ea50c0161",
+    "x_groq": {
+      "id": "req_01m945gtbve0yv25pj9n3x7rtf",
+      "seed": 1379623464
+    },
+    "service_tier": "on_demand"
+  }
+}

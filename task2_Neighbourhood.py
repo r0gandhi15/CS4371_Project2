@@ -1,17 +1,11 @@
-#Average incidents in this month for 2022-2024
-
-#Seasonal changes in incidents per area
-
-#The 5 neighbourhoods with the most incidents in the chosen month, the 5 with the largest seasonal increase, and the 5 with the fewest incidents. Show the persons/property split for each.
-
 import argparse
 import calendar
 from pathlib import Path
 
 import pandas as pd
 
-# from grounding import verify_numbers_grounded
-# from llm_client import call_llm
+from grounding import verify_numbers_grounded
+from llm_handler import call_llm
 
 # ---------------------------------------------------------------------------
 # Configuration: update these column names to match neighbourhood_month.parquet
@@ -22,10 +16,10 @@ SCHEMA = {
     "neighbourhood": "neighbourhood",      # e.g., "community_area" or "neighbourhood"
     "year": "year",                        # integer year (2022-2024)
     "month": "month",                      # integer month (1-12)
-    "total": "total_incidents",            # total incidents in that neighbourhood-year-month
-    "persons": "crimes_against_persons",   # count of crimes against persons
-    "property": "crimes_against_property", # count of crimes against property
-    "other": "other",                      # count of other incidents
+    "total": "total",            # total incidents in that neighbourhood-year-month
+    "persons": "n_persons",   # count of crimes against persons
+    "property": "n_property", # count of crimes against property
+    "other": "n_other",                      # count of other incidents
 }
 
 YEARS_COUNT = 3        # 2022, 2023, 2024
@@ -45,7 +39,7 @@ SYSTEM_PROMPT = (
 
 
 # ---------------------------------------------------------------------------
-# Core Data Functions (import these in Tasks 4, 5, and 8)
+# Core Data Functions
 # ---------------------------------------------------------------------------
 def load_neighbourhood_month(parquet_path: Path = PARQUET_PATH) -> pd.DataFrame:
     """Load Task 1 summary parquet and normalize column names internally."""
@@ -215,7 +209,7 @@ def generate_grounded_summary(
 
 
 # ---------------------------------------------------------------------------
-# End-to-End Task 2 Runner (also callable from Task 5 Streamlit app)
+# End-to-End Task 2 Runner
 # ---------------------------------------------------------------------------
 def run_task2(
     month: int,
