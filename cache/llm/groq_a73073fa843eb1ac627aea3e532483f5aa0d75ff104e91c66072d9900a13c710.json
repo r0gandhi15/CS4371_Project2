@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T23:33:53.342883+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"tasks\": [\"task8_places\", \"task4_hotels\"],\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": 200,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-f2208366-200b-4546-acd7-45bbd5f6e570",
+    "object": "chat.completion",
+    "created": 1796513633,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"tasks\": [\"task8_places\", \"task4_hotels\"],\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": 200,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse request. The user asks: \"Which neighbourhood is best to stay in for under $200 a night?\" This is about New York (the assistant only covers New York). The request is about best neighbourhood to stay in under $200 per night. That's task4_hotels? Actually it's about neighbourhood best to stay in under $200 a night. Could be task8_places (best neighbourhoods to stay) combined with price constraint. The tasks list includes 'task8_places': places to visit, attractions, museums, parks, or best neighbourhoods to stay. Also 'task4_hotels': finding/comparing hotels, prices, or cheapest hotel. The request is about neighbourhood best to stay under $200 per night, not a specific hotel. So best matches task8_places (best neighbourhoods to stay). Could also be task4_hotels if they want hotels under $200. But they ask \"Which neighbourhood is best to stay in for under $200 a night?\" So it's about neighbourhood recommendation with price constraint. I'd include both tasks? The tasks array can contain one or more. Could include both 'task8_places' and 'task4_hotels'? But the request is not directly about hotels, but about neighbourhoods with price constraint. I'd include 'task8_places' as primary. Could also include 'task4_hotels' because price per night is relevant. But the instruction: tasks array containing one or more of: ... So we can include both if relevant. Let's include both 'task8_places' and 'task4_hotels'.\n\nNow fill fields: city: New York (since only covering New York). The user didn't specify city, but we assume New York as per system. So city: \"New York\". check_in: null (no date). nights: null. guests: null. max_price_per_night: 200 (since under $200). month: null. preferences: null. out_of_scope: null, out_of_scope_reason: null.\n\nReturn JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.076922227,
+      "prompt_tokens": 453,
+      "prompt_time": 0.018674326,
+      "completion_tokens": 495,
+      "completion_time": 1.022330665,
+      "total_tokens": 948,
+      "total_time": 1.041004991,
+      "completion_tokens_details": {
+        "reasoning_tokens": 408
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_90620edd96",
+    "x_groq": {
+      "id": "req_01m948x49ref4834b9ha14rrec",
+      "seed": 1406663345
+    },
+    "service_tier": "on_demand"
+  }
+}

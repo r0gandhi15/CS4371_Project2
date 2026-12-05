@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T23:33:30.506888+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"tasks\": [\"task8_places\"],\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": 200,\n  \"month\": null,\n  \"preferences\": \"museums, budget under $200 per night\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-46941acd-87b4-4fca-b213-6ba8bd6ed64a",
+    "object": "chat.completion",
+    "created": 1796513610,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"tasks\": [\"task8_places\"],\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": 200,\n  \"month\": null,\n  \"preferences\": \"museums, budget under $200 per night\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse request. The user asks: \"Which neighbourhood is best to stay in for museums, under $200 a night?\" This is about New York (the assistant only covers New York). So city = \"New York\". They want best neighbourhood to stay in for museums, with price under $200 per night. That's a request for places to stay (neighbourhood recommendation) and price constraint. This maps to task8_places? Actually task8_places is \"places to visit, attractions, museums, parks, or best neighbourhoods to stay\". Yes. Also maybe task4_hotels? But they ask neighbourhood, not specific hotels. So task8_places.\n\nWe need to fill fields: city: \"New York\". check_in null, nights null, guests null, max_price_per_night 200 (positive number). month null, preferences maybe \"museums, under $200 per night\". But preferences field is string or null. Could include preferences. The request includes preferences: \"museums, under $200 a night\". Could set preferences to that string. But maybe we set preferences null? The spec: \"preferences: string or null\". We can capture the user's preferences. So set preferences to \"museums, budget under $200 per night\". Or just the phrase. Let's set preferences to \"museums, budget under $200 per night\". tasks array includes \"task8_places\". No other tasks.\n\nReturn JSON.\n\n"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.084726902,
+      "prompt_tokens": 455,
+      "prompt_time": 0.026105524,
+      "completion_tokens": 387,
+      "completion_time": 0.802996324,
+      "total_tokens": 842,
+      "total_time": 0.829101848,
+      "completion_tokens_details": {
+        "reasoning_tokens": 296
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_bb691ea66b",
+    "x_groq": {
+      "id": "req_01m948we1jer48mzpgmdgm4309",
+      "seed": 1920996592
+    },
+    "service_tier": "on_demand"
+  }
+}
