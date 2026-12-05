@@ -38,12 +38,16 @@ REQUIRED_SLOTS = {
     "task4_nearby": ["check_in", "nights"],
     "task6_best_month": [],
     "task8_places": ["month"],
-    "combined": ["month", "check_in", "nights", "guests", "max_price_per_night"],
 }
 
 _last_call_times: dict[str, float] = {}
 _NUMBER_RE = re.compile(r"(?<![A-Za-z0-9_])\d[\d,]*(?:\.\d+)?%?")
 
+MONTH_LOOKUP: dict[str, int] = {}
+for _m in range(1, 13):
+    MONTH_LOOKUP[calendar.month_name[_m].lower()] = _m
+    MONTH_LOOKUP[calendar.month_abbr[_m].lower()] = _m
+    MONTH_LOOKUP[str(_m)] = _m
 
 # =============================================================================
 # LLM Client (temperature=0, disk cache with timestamps, >=1s throttle)
@@ -133,7 +137,7 @@ def call_llm(
 
 
 # =============================================================================
-# Number Grounding Check (same rule as Task 2)
+# Number Grounding
 # =============================================================================
 def _extract_numbers(text: str) -> list[str]:
     return [m.replace(",", "").rstrip("%") for m in _NUMBER_RE.findall(text)]
@@ -196,7 +200,7 @@ def _file_age_label(path: Path) -> tuple[str, str]:
 
 
 # =============================================================================
-# Task 2, 4, 6, 8 Data Runners (wired to your merged repo files)
+# Task 2, 4, 6, 8 Data Runners
 # =============================================================================
 def run_task2_outlook(month: int) -> tuple[pd.DataFrame, pd.DataFrame, str]:
     """Compute Task 2 monthly outlook directly from neighbourhood_month.parquet."""
@@ -266,10 +270,6 @@ def run_task4_hotels(
     max_price: Optional[float],
     include_nearby: bool = False,
 ) -> tuple[pd.DataFrame, Optional[pd.DataFrame], str]:
-    """
-    Load Task 4 hotel results (prefers month-specific CSV, falls back to t4_hotels.csv).
-    Tip: You can replace the CSV load below with a live call to t4_hotels.py when desired.
-    """
     candidates: list[Path] = []
     if month:
         m_name = calendar.month_name[month].lower()
@@ -367,22 +367,31 @@ def parse_and_validate_request(
     current_slots: dict[str, Any],
     provider: str = "groq",
 ) -> dict[str, Any]:
-    today_iso = date.today().isoformat()
+    today = date.today()
+    next_month_num = (today.month % 12) + 1
+    next_month_name = calendar.month_name[next_month_num]
     system_prompt = (
         f"You are a strict JSON parser for a travel assistant covering ONLY {ASSIGNED_CITY}.\n"
-        f"Today's date is {today_iso}.\n"
-        "Return ONLY a single valid JSON object with these exact keys:\n"
-        "  intent: one of ['task2_outlook', 'task4_hotels', 'task4_nearby', "
-        "'task6_best_month', 'task8_places', 'combined', 'out_of_scope']\n"
+        f"Today is {today.isoformat()} ({calendar.month_name[today.month]} {today.year}). "
+        f"'next month' means month {next_month_num} ({next_month_name}).\n"
+        "Return ONLY a single valid JSON object with these keys:\n"
+        "  tasks: array containing one or more of:\n"
+        "    - 'task2_outlook': questions about reported incidents, areas with most/fewest incidents, "
+        "or neighbourhoods where incidents rise/increase seasonally in a month\n"
+        "    - 'task4_hotels': finding/comparing hotels, prices, or cheapest hotel\n"
+        "    - 'task4_nearby': cheaper or nearby hotels near a specific hotel/landmark\n"
+        "    - 'task6_best_month': best month/time of year to visit (temperature + incidents)\n"
+        "    - 'task8_places': places to visit, attractions, museums, parks, or best neighbourhoods to stay\n"
+        "    - 'out_of_scope': requests about a different city or unrelated topics\n"
         "  city: string or null\n"
-        "  check_in: 'YYYY-MM-DD' string or null\n"
+        "  check_in: 'YYYY-MM-DD' string or null (resolve relative dates like 'next weekend' using today's date)\n"
         "  nights: positive integer or null\n"
         "  guests: positive integer or null\n"
         "  max_price_per_night: positive number or null\n"
-        "  month: integer 1-12 or null\n"
+        "  month: integer 1-12 or null (convert month names and 'next month' to 1-12)\n"
         "  preferences: string or null\n"
         "  out_of_scope_reason: string or null\n"
-        "Do NOT guess missing fields; set them to null. Output JSON only."
+        "Do NOT guess missing values; set them to null. Output valid JSON only."
     )
     user_prompt = (
         f"Previously collected details: {json.dumps(current_slots)}\n"
@@ -426,7 +435,7 @@ def parse_and_validate_request(
         merged["max_price_per_night"] = float(price)
 
     m_val = parsed.get("month")
-    if isinstance(m_val, int) and 1 <= m_val <= 12:
+    if (isinstance(m_val, str) and MONTH_LOOKUP.get(m_val)) or (isinstance(m_val, int) and 1 <= m_val <= 12):
         merged["month"] = m_val
 
     if isinstance(parsed.get("preferences"), str) and parsed["preferences"].strip():

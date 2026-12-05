@@ -1,0 +1,46 @@
+{
+  "retrieved_at": "2026-12-05T19:14:11.573200+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": 1,\n  \"preferences\": \"cheapest three hotels\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-1d94fa55-a005-4ed2-a807-6dcb50bb993b",
+    "object": "chat.completion",
+    "created": 1796498051,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": 1,\n  \"preferences\": \"cheapest three hotels\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. The user wants to compare Booking.com and Agoda prices for the cheapest three hotels in my city next month. This is about hotels, price comparison, next month. The intents list: 'task2_outlook', 'task4_hotels', 'task4_nearby', 'task6_best_month', 'task8_places', 'combined', 'out_of_scope'.\n\nWhich matches? Possibly task4_hotels: \"Find hotels\" maybe. The request is to compare prices for cheapest three hotels next month. That's about hotels. So intent = task4_hotels.\n\nCity is New York (provided). check_in is null (not given). nights null. guests null. max_price_per_night null. month: next month relative to today 2026-12-05 => next month is January 2027, month = 1. preferences maybe \"cheapest three hotels\" but preferences field is for preferences; we could set to \"cheapest three hotels\". But the instruction: Do NOT guess missing fields; set them to null. However preferences is not missing; user expressed a preference for cheapest three hotels. That could be considered a preference. The spec says \"Do NOT guess missing fields; set them to null.\" But we have a preference: they want cheapest three hotels. That's a preference. So we can fill preferences with that string. Probably okay.\n\nCheck_in null, nights null, guests null, max_price_per_night null.\n\nThus JSON:\n\n{\n \"intent\":\"task4_hotels\",\n \"city\":\"New York\",\n \"check_in\":null,\n \"nights\":null,\n \"guests\":null,\n \"max_price_per_night\":null,\n \"month\":1,\n \"preferences\":\"cheapest three hotels\",\n \"out_of_scope_reason\":null\n}\n\nReturn only JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.230325499,
+      "prompt_tokens": 315,
+      "prompt_time": 0.180533378,
+      "completion_tokens": 456,
+      "completion_time": 0.946193611,
+      "total_tokens": 771,
+      "total_time": 1.126726989,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 370
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_86dc843b12",
+    "x_groq": {
+      "id": "req_01m93t1k62e6drw2acm974x87d",
+      "seed": 1290504363
+    },
+    "service_tier": "on_demand"
+  }
+}

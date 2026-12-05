@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:06:52.833348+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "The month with the highest score among the recommended options is **2\u202f(February)**.",
+  "raw_response": {
+    "id": "chatcmpl-b2156921-bbcf-4658-8d27-324c34e75af8",
+    "object": "chat.completion",
+    "created": 1796497612,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The month with the highest score among the recommended options is **2\u202f(February)**.",
+          "reasoning": "We need to answer: best month to visit New York with budget 500 for 5 people staying 1 day. We have CSV with best months ranking and scores. Need to consider budget? No budget numbers in CSV. Only month ranking and recommended flag. The top recommended months are those with recommended=True. In CSV, rows 1,2,3 have recommended True. Those months: September (9), June (6), February (2). Need to pick best month. Probably highest score among recommended? Scores: September 0.359586, June 0.452941, February 0.490806. Highest is February. So answer: February. Also mention budget 500 for 5 people 1 day? No numbers for cost. Can't provide cost. Just give month. Use only numbers from CSV. So answer: month 2 (February). Provide maybe month number and name. Use numbers verbatim: 2, February."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.077379634,
+      "prompt_tokens": 734,
+      "prompt_time": 0.040274183,
+      "completion_tokens": 222,
+      "completion_time": 0.46946782,
+      "total_tokens": 956,
+      "total_time": 0.509742003,
+      "completion_tokens_details": {
+        "reasoning_tokens": 194
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_19b184c447",
+    "x_groq": {
+      "id": "req_01m93sm7dsev6sjq2p5dpk4zz2",
+      "seed": 658037888
+    },
+    "service_tier": "on_demand"
+  }
+}

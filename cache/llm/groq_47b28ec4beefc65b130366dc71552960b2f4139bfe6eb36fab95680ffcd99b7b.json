@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T22:07:54.738413+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The request asks for incident statistics, which is outside the travel assistance scope.\"\n}",
+  "raw_response": {
+    "id": "chatcmpl-ffd7fb89-df40-448b-be1c-08ff4e778f4c",
+    "object": "chat.completion",
+    "created": 1796508474,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The request asks for incident statistics, which is outside the travel assistance scope.\"\n}",
+          "reasoning": "We need to parse intent. The user asks: \"Which neighbourhoods saw incidents rise the most in December?\" This is about incidents, likely crime data, not travel. The assistant is a travel assistant covering ONLY New York. This query is out of scope. So intent should be out_of_scope, city null, other fields null, out_of_scope_reason a string explaining why. Must return JSON with keys: intent, city, check_in, nights, guests, max_price_per_night, month, preferences, out_of_scope_reason.\n\nSet intent: \"out_of_scope\". city null, check_in null, nights null, guests null, max_price_per_night null, month null, preferences null, out_of_scope_reason: something like \"The request is about incident statistics, which is outside the travel assistance scope.\"\n\nReturn JSON only."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.076870414,
+      "prompt_tokens": 307,
+      "prompt_time": 0.011986606,
+      "completion_tokens": 262,
+      "completion_time": 0.542569321,
+      "total_tokens": 569,
+      "total_time": 0.554555927,
+      "completion_tokens_details": {
+        "reasoning_tokens": 170
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_e5b4e54fbb",
+    "x_groq": {
+      "id": "req_01m943zpvmexpae8s9e6pc6f97",
+      "seed": 1492810973
+    },
+    "service_tier": "on_demand"
+  }
+}

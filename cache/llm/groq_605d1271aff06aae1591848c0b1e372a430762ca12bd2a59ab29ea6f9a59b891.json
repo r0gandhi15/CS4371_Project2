@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:09:47.114167+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"Requests for cities outside New York (Chicago) are not supported.\"\n}",
+  "raw_response": {
+    "id": "chatcmpl-68ca6b0f-4e5a-4015-8404-0ab17770285f",
+    "object": "chat.completion",
+    "created": 1796497787,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"Requests for cities outside New York (Chicago) are not supported.\"\n}",
+          "reasoning": "We need to parse intent. The user wants cheapest hotel in Chicago for two nights from 12 March, two adults, under $150 a night. This is about hotels, but city is Chicago, which is out of scope (only New York). So intent should be out_of_scope. Provide out_of_scope_reason explaining city not covered. All other fields null.\n\nReturn JSON with keys: intent, city, check_in, nights, guests, max_price_per_night, month, preferences, out_of_scope_reason.\n\nSet intent: \"out_of_scope\". city null, etc. out_of_scope_reason: \"Requests for cities outside New York (Chicago) are not supported.\""
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.147443823,
+      "prompt_tokens": 317,
+      "prompt_time": 0.01487531,
+      "completion_tokens": 227,
+      "completion_time": 0.47962128,
+      "total_tokens": 544,
+      "total_time": 0.49449659,
+      "completion_tokens_details": {
+        "reasoning_tokens": 137
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_8ea50c0161",
+    "x_groq": {
+      "id": "req_01m93ssh4bebjtk4hpe43yae05",
+      "seed": 2136431203
+    },
+    "service_tier": "on_demand"
+  }
+}

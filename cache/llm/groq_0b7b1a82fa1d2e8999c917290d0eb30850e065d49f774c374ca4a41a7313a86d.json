@@ -1,0 +1,46 @@
+{
+  "retrieved_at": "2026-12-05T21:28:17.926542+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task2_outlook\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": 7,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-23a0a47d-ebea-432b-a4d3-846d36448ad8",
+    "object": "chat.completion",
+    "created": 1796506097,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task2_outlook\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": 7,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. User says \"July\". Previously collected details include month=7 already. The user just says \"July\". Likely they are confirming month? The intent could be task6_best_month? But they already have month. Could be they are providing month info. The intent maybe \"task6_best_month\" (asking best month to travel). But they just said \"July\". Could be they are giving month for a hotel search (task4_hotels). The context: previously collected details include city New York, nights 3, guests 1, max_price_per_night 180, month 7, preferences calmer area. The latest user says \"July\". That likely is confirming month. The intent might be \"task4_hotels\" (search hotels) because they have all needed fields except check_in (null). But check_in is null; they haven't provided check_in date. So maybe they are still providing month for best month query. However they already have month=7 from previous. The user says \"July\" maybe they are answering a question about best month? The intent could be \"task6_best_month\". That intent expects month? Actually task6_best_month likely is a query: \"What is the best month to visit?\" The user would ask, not provide month. So maybe they are providing month for a hotel search. The intent could be \"task4_hotels\". The required fields: city, check_in, nights, guests, max_price_per_night, preferences. They have city, nights, guests, max_price_per_night, preferences. Missing check_in. The user gave month, not check_in. So still missing check_in. But we must output JSON with fields set accordingly. The intent detection: The user just says \"July\". That is ambiguous. Could be they are specifying month for best month query. But they already have month=7. Maybe they are confirming month for a hotel search? The system expects to fill month field for something else? The only intent that uses month is task6_best_month (maybe they ask best month). But they are providing month, not asking. Could be they are specifying month for a travel outlook (task2_outlook) which might need month. Task2_outlook maybe about weather outlook for a month. So user says \"July\". That could be intent task2_outlook. The fields: city, month. They have city New York, month 7. Check_in etc not needed. So we can set intent to task2_outlook. That seems plausible.\n\nThus output JSON with intent task2_outlook, city \"New York\", month 7, other fields null.\n\nLet's produce."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.085713773,
+      "prompt_tokens": 308,
+      "prompt_time": 0.002699943,
+      "completion_tokens": 628,
+      "completion_time": 1.402021107,
+      "total_tokens": 936,
+      "total_time": 1.40472105,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 546
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_bb691ea66b",
+    "x_groq": {
+      "id": "req_01m941q4k0e2xa319z2e0bd5p5",
+      "seed": 1903948565
+    },
+    "service_tier": "on_demand"
+  }
+}

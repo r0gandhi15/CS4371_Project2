@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T21:02:58.534063+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"User response unclear or does not correspond to any known request.\"\n}",
+  "raw_response": {
+    "id": "chatcmpl-76245a3f-f412-4cb5-a6c4-afac32eebf4a",
+    "object": "chat.completion",
+    "created": 1796504578,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"User response unclear or does not correspond to any known request.\"\n}",
+          "reasoning": "We need to parse user message: \"7\". The prior collected details are given. The user just says \"7\". Likely they are responding to a question about something like number of nights? But we have nights already 3. Could be they are giving a month? Month is 12 already. Could be they are giving a rating? Not sure. The instruction: we must output a JSON with fields. We must not guess missing fields; set them to null. Determine intent. The user just says \"7\". This is ambiguous, likely out of scope because not enough context. Could be they are providing a number for something like \"max_price_per_night\"? But that is 180.0 already. Could be they are giving \"guests\"? Already 3. Could be they are giving \"nights\"? Already 3. Could be they are giving \"month\"? Already 12. Could be they are giving \"city\"? Already New York. So \"7\" doesn't map to any known field. So likely out_of_scope. Intent: out_of_scope. Provide reason: \"User response unclear or does not correspond to any known request.\" Return JSON with other fields null."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.115322034,
+      "prompt_tokens": 309,
+      "prompt_time": 0.014554218,
+      "completion_tokens": 330,
+      "completion_time": 0.68205296,
+      "total_tokens": 639,
+      "total_time": 0.696607178,
+      "completion_tokens_details": {
+        "reasoning_tokens": 241
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_803c0ba83d",
+    "x_groq": {
+      "id": "req_01m9408smxe8jtcqabdjncpq3r",
+      "seed": 1480400893
+    },
+    "service_tier": "on_demand"
+  }
+}

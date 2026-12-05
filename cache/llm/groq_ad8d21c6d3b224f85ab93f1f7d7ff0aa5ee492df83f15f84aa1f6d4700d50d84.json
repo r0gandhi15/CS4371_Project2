@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:11:57.576370+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The question asks about incident statistics, which is unrelated to travel assistance for New York.\"\n}",
+  "raw_response": {
+    "id": "chatcmpl-e163a6ce-decd-4d55-b435-c81adc2a42ce",
+    "object": "chat.completion",
+    "created": 1796497917,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The question asks about incident statistics, which is unrelated to travel assistance for New York.\"\n}",
+          "reasoning": "We need to parse intent. The user asks: \"What month has the most incidents?\" This is about incidents, not travel. It's out of scope for travel assistant covering ONLY New York. So intent should be out_of_scope, city null, etc., and out_of_scope_reason should explain. Provide JSON with required keys."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.196812285,
+      "prompt_tokens": 303,
+      "prompt_time": 0.015006096,
+      "completion_tokens": 160,
+      "completion_time": 0.332477791,
+      "total_tokens": 463,
+      "total_time": 0.347483887,
+      "completion_tokens_details": {
+        "reasoning_tokens": 66
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_d577f40f11",
+    "x_groq": {
+      "id": "req_01m93sxh3se8t9qc1d2esbb7ph",
+      "seed": 1960920640
+    },
+    "service_tier": "on_demand"
+  }
+}

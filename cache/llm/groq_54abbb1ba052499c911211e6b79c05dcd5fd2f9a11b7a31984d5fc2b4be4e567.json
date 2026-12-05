@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:17:56.494271+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": null,\n  \"check_in\": \"2026-06-01\",\n  \"nights\": 3,\n  \"guests\": 2,\n  \"max_price_per_night\": 200.0,\n  \"month\": 6,\n  \"preferences\": \"museums\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-dc9b41c9-75c5-4f68-a3da-bfcf744f3c57",
+    "object": "chat.completion",
+    "created": 1796498276,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": null,\n  \"check_in\": \"2026-06-01\",\n  \"nights\": 3,\n  \"guests\": 2,\n  \"max_price_per_night\": 200.0,\n  \"month\": 6,\n  \"preferences\": \"museums\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse user intent. The user says: \"june 1 and 2 people\". Previously collected details: city null, check_in null, nights 3, guests null, max_price_per_night 200.0, month 6, preferences \"museums\". Latest user message: \"june 1 and 2 people\". Likely they are providing check-in date June 1 and number of guests 2. So we need to fill check_in = \"2026-06-01\"? Today's date 2026-12-05, but June 1 is in past relative to today. However we just fill as given. The intent? Could be task2_outlook (looking for outlook?), task4_hotels (search hotels), task4_nearby, task6_best_month, task8_places, combined, out_of_scope. The user is providing check-in date and guests, likely they are searching for hotels. So intent likely task4_hotels. City still null. Month already 6 (June). Preferences museums. So we output JSON with intent task4_hotels, city null, check_in \"2026-06-01\", nights 3 (from previous), guests 2, max_price_per_night 200.0, month 6, preferences \"museums\", out_of_scope_reason null.\n\nCheck if any missing fields: all present. Ensure correct types: nights integer, guests integer, max_price_per_night number, month integer, preferences string.\n\nReturn JSON only."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.222967459,
+      "prompt_tokens": 311,
+      "prompt_time": 0.01365977,
+      "completion_tokens": 409,
+      "completion_time": 0.843637688,
+      "total_tokens": 720,
+      "total_time": 0.857297458,
+      "completion_tokens_details": {
+        "reasoning_tokens": 315
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_27194a498a",
+    "x_groq": {
+      "id": "req_01m93t8f25e8mrhx15k72frwb1",
+      "seed": 594323400
+    },
+    "service_tier": "on_demand"
+  }
+}

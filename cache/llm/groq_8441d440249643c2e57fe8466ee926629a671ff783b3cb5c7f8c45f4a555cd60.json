@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:18:25.372547+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task8_places\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": 12,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-d3d12a28-3cc0-4196-b77a-bb4cff67798d",
+    "object": "chat.completion",
+    "created": 1796498305,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task8_places\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": 12,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. User says \"december\". They previously gave details: city null, check_in null, nights 3, guests 2, max_price_per_night 200.0, month 6, preferences \"museums\". Now they say \"december\". Likely they want best month? Or they are specifying month as December. The intent could be task6_best_month (best month to visit). But they are giving month value. Actually they say \"december\" maybe they want to know about December? Could be they want to know about places in December? The intents list: task2_outlook, task4_hotels, task4_nearby, task6_best_month, task8_places, combined, out_of_scope.\n\nGiven they just said \"december\", likely they are asking about best month? But they already gave month=6 earlier. Now they say December, maybe they want to change month to December. Could be they want to know about places (task8_places) in December? The user message is just \"december\". That's ambiguous. According to strict parser, we need to infer intent. If ambiguous, maybe out_of_scope? But we have some context: they previously gave preferences museums, max price, nights, guests. Now they say \"december\". Could be they want to set month to December for best month query? The intent could be task6_best_month: they want to know best month to visit museums? But they already gave month=6 earlier. Now they say December, maybe they want to know about December? Could be they want to know about places to visit in December (task8_places). However the intent list includes \"combined\" for multiple aspects.\n\nGiven minimal info, maybe the best is to treat as out_of_scope because the request is unclear. But we have to fill fields: intent, city, check_in, nights, guests, max_price_per_night, month, preferences, out_of_scope_reason.\n\nIf we choose out_of_scope, set out_of_scope_reason explaining ambiguous request. All other fields null.\n\nBut we have previous details: nights, guests, max_price, month, preferences. Should we preserve them? The instruction: Do NOT guess missing fields; set them to null. So we cannot fill those from previous context unless the user explicitly provides. The user only said \"december\". So we set everything null except maybe month? They said \"december\" which is month=12. That is a value. So we could set month=12. Intent? Could be task6_best_month? But that intent expects month? Actually task6_best_month is about best month to visit. The user providing month is contradictory. Maybe they want to know about places in December: that would be task8_places, with month=12. But task8_places likely doesn't need month. However we can still set month.\n\nGiven the limited instruction, we need to choose an intent that matches \"december\". I'd go with task6_best_month? No, that is about best month, not specifying month. The user specifying month likely wants info about that month. Could be \"task8_places\" (places to visit). But we have no city. The system only covers New York. So maybe they want places in New York in December. That fits task8_places. So intent = task8_places, city = \"New York\"? The city is not provided; but the system covers only New York, maybe we can set city null. But we shouldn't guess city. So city null.\n\nThus JSON: intent task8_places, city null, check_in null, nights null, guests null, max_price_per_night null, month 12, preferences null, out_of_scope_reason null.\n\nThat seems plausible."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.086484428,
+      "prompt_tokens": 306,
+      "prompt_time": 0.011955543,
+      "completion_tokens": 849,
+      "completion_time": 1.772250909,
+      "total_tokens": 1155,
+      "total_time": 1.784206452,
+      "completion_tokens_details": {
+        "reasoning_tokens": 770
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_803c0ba83d",
+    "x_groq": {
+      "id": "req_01m93t9aazey683mv8kqa8s21z",
+      "seed": 1341201727
+    },
+    "service_tier": "on_demand"
+  }
+}

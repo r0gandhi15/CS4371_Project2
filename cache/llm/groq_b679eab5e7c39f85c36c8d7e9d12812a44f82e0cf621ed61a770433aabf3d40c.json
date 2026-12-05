@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T22:08:03.048396+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The request asks for crime incident statistics, which is outside the travel assistance scope.\"\n}",
+  "raw_response": {
+    "id": "chatcmpl-9b6e312e-c9a6-4ab5-8c19-ba10449d6d62",
+    "object": "chat.completion",
+    "created": 1796508483,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The request asks for crime incident statistics, which is outside the travel assistance scope.\"\n}",
+          "reasoning": "We need to parse intent. The user asks about \"Which new york neighbourhoods saw incidents rise the most in December?\" This is about crime incidents, not travel. The assistant is a travel assistant covering ONLY New York, but the query is about incidents (likely crime statistics). That's out of scope. So intent should be out_of_scope, city maybe New York? The spec says city: string or null. Since the query mentions New York, we could set city to \"New York\". But is that required? The user asks about neighborhoods in New York. The system is travel assistant covering ONLY New York, but the query is not travel related. It's out of scope. The fields: city maybe null? The instruction: \"Do NOT guess missing fields; set them to null.\" However city is not missing; we could infer city = \"New York\". But is that considered guessing? The user explicitly mentions New York. So it's not missing; we can fill city with \"New York\". The other fields null. out_of_scope_reason: provide reason. So produce JSON with intent out_of_scope, city \"New York\", others null, out_of_scope_reason \"Query about crime incidents is not related to travel assistance\"."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.19818432,
+      "prompt_tokens": 309,
+      "prompt_time": 0.011821546,
+      "completion_tokens": 341,
+      "completion_time": 0.708855954,
+      "total_tokens": 650,
+      "total_time": 0.7206775,
+      "completion_tokens_details": {
+        "reasoning_tokens": 246
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_7a4ab09ae4",
+    "x_groq": {
+      "id": "req_01m943zywgew9r1w2ysk1gcx5v",
+      "seed": 1471437218
+    },
+    "service_tier": "on_demand"
+  }
+}

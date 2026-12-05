@@ -1,0 +1,46 @@
+{
+  "retrieved_at": "2026-12-05T19:18:02.742205+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": 3,\n  \"guests\": 2,\n  \"max_price_per_night\": 200.0,\n  \"month\": 6,\n  \"preferences\": \"museums\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-44c7b680-8c51-4e71-8ea3-a60708f96a61",
+    "object": "chat.completion",
+    "created": 1796498282,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": 3,\n  \"guests\": 2,\n  \"max_price_per_night\": 200.0,\n  \"month\": 6,\n  \"preferences\": \"museums\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. The user says \"june 1\". Likely they are providing a date? Could be check-in date June 1. The prior collected details have check_in null, nights 3, guests 2, max_price 200, month 6, preferences museums. Now they say \"june 1\". That likely sets check_in to 2026-06-01 (since today's date 2026-12-05, June 1 would be in past? Actually June 1 2026 is past relative to Dec 5 2026. Could be June 1 2027? Usually they'd refer to upcoming June 1, maybe 2027-06-01. But we cannot guess year? The date format required is YYYY-MM-DD. We need to fill check_in. Should we infer year? Probably we need to set check_in to \"2027-06-01\" because future date. However we are told not to guess missing fields. But check_in is missing; user gave \"june 1\". That's a date but ambiguous year. We might need to interpret as month and day, but we need full date. Could we set check_in null because ambiguous? The instruction: Do NOT guess missing fields; set them to null. Since we don't know year, it's missing. So set check_in null. Intent? The user is providing date, maybe they are specifying check-in. The overall task likely is hotel booking (task4_hotels). The intent could be task4_hotels (search hotels). The city is still null. So we cannot guess city. So we set city null. The other fields remain as previously collected: nights 3, guests 2, max_price 200, month 6, preferences museums. Since they gave \"june 1\", maybe they intend month=6 already set. But month already 6. So we keep month 6. Intent: task4_hotels. Output JSON with those fields.\n\nCheck: intent must be one of list. Yes.\n\nThus produce JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.222085478,
+      "prompt_tokens": 308,
+      "prompt_time": 0.002766819,
+      "completion_tokens": 514,
+      "completion_time": 1.275324339,
+      "total_tokens": 822,
+      "total_time": 1.278091158,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 426
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_86dc843b12",
+    "x_groq": {
+      "id": "req_01m93t8mreefy9pbb54mbches6",
+      "seed": 1664414406
+    },
+    "service_tier": "on_demand"
+  }
+}

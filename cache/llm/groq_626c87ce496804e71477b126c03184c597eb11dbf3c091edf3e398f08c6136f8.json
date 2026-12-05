@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:17:25.156963+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_nearby\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": 200,\n  \"month\": null,\n  \"preferences\": \"museums\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-0f5e8cb4-e88c-4269-912e-0b436ee03600",
+    "object": "chat.completion",
+    "created": 1796498245,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_nearby\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": 200,\n  \"month\": null,\n  \"preferences\": \"museums\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. The user asks: \"Which neighbourhood is best to stay in for museums, under $200 a night?\" This is about recommending neighbourhoods (places) near museums, with price constraint. That aligns with task4_nearby? Let's see defined intents: task2_outlook, task4_hotels, task4_nearby, task6_best_month, task8_places, combined, out_of_scope.\n\nTask4_nearby likely about nearby places (neighbourhoods) for certain preferences. Task4_hotels is about hotels. The user wants neighbourhood recommendation, not specific hotels. So intent = task4_nearby.\n\nCity: The assistant covers ONLY New York. The user didn't specify city, but we assume New York. However we must not guess missing fields? The instruction: \"Do NOT guess missing fields; set them to null.\" So city is missing, set null. But is city required? The user didn't mention city, but the system is limited to New York. However we cannot assume city; we must set null.\n\nCheck_in, nights, guests, max_price_per_night: they gave price constraint $200 a night, that's max_price_per_night = 200. So we can fill that. Others null.\n\nMonth null, preferences maybe \"museums\" but preferences field is for user preferences? Could set \"museums\". The question: \"Which neighbourhood is best to stay in for museums, under $200 a night?\" So preferences = \"museums\". Probably fill.\n\nThus JSON:\n\n{\n \"intent\":\"task4_nearby\",\n \"city\":null,\n \"check_in\":null,\n \"nights\":null,\n \"guests\":null,\n \"max_price_per_night\":200,\n \"month\":null,\n \"preferences\":\"museums\",\n \"out_of_scope_reason\":null\n}\n\nCheck that max_price_per_night is positive number, okay.\n\nReturn only JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.076764977,
+      "prompt_tokens": 312,
+      "prompt_time": 0.01277076,
+      "completion_tokens": 482,
+      "completion_time": 1.004633897,
+      "total_tokens": 794,
+      "total_time": 1.017404657,
+      "completion_tokens_details": {
+        "reasoning_tokens": 398
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_e5b4e54fbb",
+    "x_groq": {
+      "id": "req_01m93t7gfeehnt8aeknv5rqn2p",
+      "seed": 1128725712
+    },
+    "service_tier": "on_demand"
+  }
+}

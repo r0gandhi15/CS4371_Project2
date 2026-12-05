@@ -25,7 +25,7 @@ PROVIDERS = {
     "ollama": {
         "url": "http://localhost:11434/v1/chat/completions",
         "model": "llama3.2",
-        "env_key": None,
+        "env_key": "LLAMA_API_KEY",
     },
 }
 

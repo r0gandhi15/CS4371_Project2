@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T22:31:55.254677+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"tasks\": [\"task2_outlook\"],\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": 8,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-775165bb-0c42-4f46-a0b6-efddee4a5eb3",
+    "object": "chat.completion",
+    "created": 1796509915,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"tasks\": [\"task2_outlook\"],\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": 8,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to output JSON with tasks array containing appropriate task. The user asks: \"Which neighbourhoods saw incidents rise the most in August?\" This is about incidents, so task2_outlook. City is New York (the assistant covers ONLY New York). The user didn't specify city, but we know it's New York. Should we fill city? The instruction: city: string or null. Since we know it's New York, we can set city to \"New York\". The month: August. Need to convert month name to integer: August = 8. So month = 8. Other fields null. Preferences null. out_of_scope false, so out_of_scope_reason null.\n\nThus JSON:\n\n{\n \"tasks\": [\"task2_outlook\"],\n \"city\": \"New York\",\n \"check_in\": null,\n \"nights\": null,\n \"guests\": null,\n \"max_price_per_night\": null,\n \"month\": 8,\n \"preferences\": null,\n \"out_of_scope_reason\": null\n}\n\nMake sure valid JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.222855885,
+      "prompt_tokens": 450,
+      "prompt_time": 0.017322334,
+      "completion_tokens": 292,
+      "completion_time": 0.601136461,
+      "total_tokens": 742,
+      "total_time": 0.618458795,
+      "completion_tokens_details": {
+        "reasoning_tokens": 210
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_a655021f7d",
+    "x_groq": {
+      "id": "req_01m945bnejeaethqy7a0sbaaqg",
+      "seed": 1888593240
+    },
+    "service_tier": "on_demand"
+  }
+}

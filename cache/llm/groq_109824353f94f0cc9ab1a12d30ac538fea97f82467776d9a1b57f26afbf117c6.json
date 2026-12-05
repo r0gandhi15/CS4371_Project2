@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:13:51.241998+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The request is about hotels in Miami, but the assistant only handles queries related to New York.\"\n}",
+  "raw_response": {
+    "id": "chatcmpl-6b203d99-fd41-46d0-90cf-ba7c25014074",
+    "object": "chat.completion",
+    "created": 1796498031,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"out_of_scope\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The request is about hotels in Miami, but the assistant only handles queries related to New York.\"\n}",
+          "reasoning": "We need to parse intent. The user asks about safest hotel in Miami. The system only covers New York. So out_of_scope. Provide intent 'out_of_scope', city null? The city is not New York, it's Miami, out of scope. So set city null, other fields null, out_of_scope_reason with explanation. Return JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.19477823,
+      "prompt_tokens": 306,
+      "prompt_time": 0.013486464,
+      "completion_tokens": 167,
+      "completion_time": 0.348279329,
+      "total_tokens": 473,
+      "total_time": 0.361765793,
+      "completion_tokens_details": {
+        "reasoning_tokens": 71
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_7a4ab09ae4",
+    "x_groq": {
+      "id": "req_01m93t103fezkacd8yz8yeta1d",
+      "seed": 419588990
+    },
+    "service_tier": "on_demand"
+  }
+}

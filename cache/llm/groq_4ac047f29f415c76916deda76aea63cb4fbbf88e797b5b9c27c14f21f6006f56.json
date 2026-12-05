@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T21:00:56.494399+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"combined\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 3,\n  \"guests\": null,\n  \"max_price_per_night\": 180,\n  \"month\": 7,\n  \"preferences\": \"calmer area\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-bfd77b2b-df35-4d44-b376-16bd4a12eb31",
+    "object": "chat.completion",
+    "created": 1796504456,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"combined\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 3,\n  \"guests\": null,\n  \"max_price_per_night\": 180,\n  \"month\": 7,\n  \"preferences\": \"calmer area\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. The user asks: \"Which areas had more reported incidents in July, what is the cheapest hotel in a calmer area, and what other hotels nearby fit my budget?\" This is about safety incidents (outlook) and hotels (task4_hotels, task4_nearby). Multiple intents. According to allowed intents, we have combined. So we should set intent: \"combined\". City: \"NY\" (New York). check_in: not given exact date, only month July and three nights. No specific check-in date, so null. nights: 3. guests: not specified, null. max_price_per_night: 180. month: 7 (July). preferences: maybe \"calmer area\" but that's a preference. Could set preferences: \"calmer area\". The spec: preferences string or null. We can include \"calmer area\". out_of_scope_reason: null.\n\nThus JSON:\n\n{\n \"intent\":\"combined\",\n \"city\":\"New York\",\n \"check_in\":null,\n \"nights\":3,\n \"guests\":null,\n \"max_price_per_night\":180,\n \"month\":7,\n \"preferences\":\"calmer area\",\n \"out_of_scope_reason\":null\n}\n\nMake sure city string exactly? Could be \"NY\". Use \"New York\". Probably acceptable."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.193610639,
+      "prompt_tokens": 343,
+      "prompt_time": 0.013334286,
+      "completion_tokens": 356,
+      "completion_time": 0.735898436,
+      "total_tokens": 699,
+      "total_time": 0.749232722,
+      "completion_tokens_details": {
+        "reasoning_tokens": 272
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_b9a23305b9",
+    "x_groq": {
+      "id": "req_01m94052b8eawvs0vrnp98bghh",
+      "seed": 150480880
+    },
+    "service_tier": "on_demand"
+  }
+}

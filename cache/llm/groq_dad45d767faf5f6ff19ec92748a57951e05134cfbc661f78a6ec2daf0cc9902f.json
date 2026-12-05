@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T21:04:01.730892+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"combined\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 3,\n  \"guests\": 1,\n  \"max_price_per_night\": 180,\n  \"month\": 7,\n  \"preferences\": \"calmer area\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-fb50f983-e85c-4b4d-9b33-56f9f9130e25",
+    "object": "chat.completion",
+    "created": 1796504641,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"combined\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 3,\n  \"guests\": 1,\n  \"max_price_per_night\": 180,\n  \"month\": 7,\n  \"preferences\": \"calmer area\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. The user asks: \"Which areas had more reported incidents in July, what is the cheapest hotel in a calmer area, and what other hotels nearby fit my budget?\" This is about safety incidents (outlook) and hotels (task4_hotels, task4_nearby). That's multiple intents. The allowed intents include 'combined' for multiple tasks. So we should set intent: 'combined'. City: \"NY\" (New York). check_in: not given exact date, only month July and three nights. No specific check-in date, so null. nights: 3. guests: 1 (alone). max_price_per_night: 180. month: 7. preferences: maybe \"calmer area\" but preferences field is for user preferences; we could set to \"calmer area\". But we have a preferences key; we can include \"calmer area\". The user also wants safety incidents info. That's part of combined. So fill fields accordingly.\n\nThus JSON:\n\n{\n \"intent\":\"combined\",\n \"city\":\"New York\",\n \"check_in\":null,\n \"nights\":3,\n \"guests\":1,\n \"max_price_per_night\":180,\n \"month\":7,\n \"preferences\":\"calmer area\",\n \"out_of_scope_reason\":null\n}\n\nMake sure city string exactly? Could be \"NY\". Use \"New York\". Probably acceptable."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.077041368,
+      "prompt_tokens": 344,
+      "prompt_time": 0.013395252,
+      "completion_tokens": 371,
+      "completion_time": 0.773974463,
+      "total_tokens": 715,
+      "total_time": 0.787369715,
+      "completion_tokens_details": {
+        "reasoning_tokens": 286
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_93703442d9",
+    "x_groq": {
+      "id": "req_01m940aqanesj94kw1crvpghqm",
+      "seed": 1577515912
+    },
+    "service_tier": "on_demand"
+  }
+}

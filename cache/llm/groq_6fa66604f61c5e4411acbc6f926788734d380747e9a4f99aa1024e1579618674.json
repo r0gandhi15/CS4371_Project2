@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:09:53.673306+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 2,\n  \"guests\": 2,\n  \"max_price_per_night\": 150,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-9dae2906-5379-476b-88a5-3fafd2d596b4",
+    "object": "chat.completion",
+    "created": 1796497793,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 2,\n  \"guests\": 2,\n  \"max_price_per_night\": 150,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. The user wants cheapest hotel in New York for two nights from 12 March, two adults, under $150 a night. That's a hotel search request. Intent likely 'task4_hotels' (search hotels). So intent = 'task4_hotels'. City = \"New York\". check_in = \"2026-03-12\"? Wait date: \"12 March\". Since today's date is 2026-12-05, March 12 would be in 2027? Actually 2026-12-05, next March 12 is 2027-03-12. But user didn't specify year. Usually assume next occurrence. Could be 2026-03-12 already passed. So likely 2027-03-12. But we shouldn't guess year? The instruction: Do NOT guess missing fields; set them to null. But year is missing. However date format requires full YYYY-MM-DD. We have month and day but not year. Should we set null? The user gave \"12 March\". That's day and month, but year not given. According to instruction, we should not guess missing fields. So check_in should be null because year missing. However we could infer year as next March (2027). But that is guessing. Better set null.\n\nnights = 2. guests = 2. max_price_per_night = 150. month = null (maybe month is March but month field is separate for best month queries; not needed). preferences = null.\n\nThus JSON.\n\n"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.194670487,
+      "prompt_tokens": 318,
+      "prompt_time": 0.013205377,
+      "completion_tokens": 399,
+      "completion_time": 0.833680535,
+      "total_tokens": 717,
+      "total_time": 0.846885912,
+      "completion_tokens_details": {
+        "reasoning_tokens": 315
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_245acb052a",
+    "x_groq": {
+      "id": "req_01m93ssqhdey99mf1kfqhrdsd8",
+      "seed": 1970456984
+    },
+    "service_tier": "on_demand"
+  }
+}

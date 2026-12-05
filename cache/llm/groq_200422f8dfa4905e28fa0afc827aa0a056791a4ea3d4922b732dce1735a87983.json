@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T19:07:28.363239+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task6_best_month\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 1,\n  \"guests\": 5,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-b506af4b-b2fb-4f1c-842b-3ba3f70b0f52",
+    "object": "chat.completion",
+    "created": 1796497648,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task6_best_month\",\n  \"city\": \"New York\",\n  \"check_in\": null,\n  \"nights\": 1,\n  \"guests\": 5,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. User asks: \"What is the best month to visit new york to visit with a budget 1500 with 5 people staying for 1 day\". This is about best month to visit given budget, number of people, stay length. That's task6_best_month. So intent = 'task6_best_month'. City = New York (provided). check_in null (not given). nights = 1 (staying for 1 day). guests = 5. max_price_per_night? They gave budget 1500 total? They said budget 1500 with 5 people staying for 1 day. Could be total budget, not per night. The field max_price_per_night expects per night price. Not given, so null. month null. preferences null. out_of_scope_reason null.\n\nReturn JSON with those fields.\n\n"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.221773646,
+      "prompt_tokens": 330,
+      "prompt_time": 0.014215143,
+      "completion_tokens": 259,
+      "completion_time": 0.541062746,
+      "total_tokens": 589,
+      "total_time": 0.555277889,
+      "completion_tokens_details": {
+        "reasoning_tokens": 176
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_c15aa9c1b7",
+    "x_groq": {
+      "id": "req_01m93sn9xnewrrxp4s9zp5yk32",
+      "seed": 1169516923
+    },
+    "service_tier": "on_demand"
+  }
+}
