@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-04T22:38:29.811422+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": 4,\n  \"guests\": 3,\n  \"max_price_per_night\": 200,\n  \"month\": 12,\n  \"preferences\": \"cheapest three hotels\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-913cc7df-20b4-49df-bde2-1ba9723a93cd",
+    "object": "chat.completion",
+    "created": 1796423909,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": 4,\n  \"guests\": 3,\n  \"max_price_per_night\": 200,\n  \"month\": 12,\n  \"preferences\": \"cheapest three hotels\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse user message. The system says we are a strict JSON parser for a travel assistant covering ONLY New York. Today's date 2026-12-04. Return only a single valid JSON object with keys: intent, city, check_in, nights, guests, max_price_per_night, month, preferences, out_of_scope_reason.\n\nWe have previous collected details: city null, check_in null, nights 4, guests 3, max_price_per_night null, month 12, preferences \"cheapest three hotels\". Latest user message: \"200\". That seems ambiguous. Possibly user is providing a price? Or maybe they typed \"200\". Could be they are giving max_price_per_night = 200. The prior preferences: \"cheapest three hotels\". So they want cheapest three hotels, maybe with max price per night 200. The city is null, but we only cover New York. So city should be New York? The user didn't specify city, but the system says covering ONLY New York. If city is null, maybe we set city to \"New York\"? The instruction: Do NOT guess missing fields; set them to null. So we cannot guess city. So city remains null. But we need to decide intent. The user gave \"200\". Could be they are providing max_price_per_night. The prior context: they want cheapest three hotels. So intent likely task4_hotels (search hotels). The fields: city null, check_in null, nights 4, guests 3, max_price_per_night 200, month 12, preferences \"cheapest three hotels\". However month is 12 (December). But month maybe used for best month? Not needed for hotels. But we keep as is.\n\nThus intent: task4_hotels. city null, check_in null, nights 4, guests 3, max_price_per_night 200, month 12, preferences \"cheapest three hotels\", out_of_scope_reason null.\n\nCheck that max_price_per_night is positive number. 200 is integer, okay.\n\nReturn JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.040714942,
+      "prompt_tokens": 305,
+      "prompt_time": 0.080998802,
+      "completion_tokens": 514,
+      "completion_time": 1.077059346,
+      "total_tokens": 819,
+      "total_time": 1.158058148,
+      "completion_tokens_details": {
+        "reasoning_tokens": 427
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_c652c0ffaa",
+    "x_groq": {
+      "id": "req_01m91kaz9zenkvzc6ybmt2axrz",
+      "seed": 411253172
+    },
+    "service_tier": "on_demand"
+  }
+}

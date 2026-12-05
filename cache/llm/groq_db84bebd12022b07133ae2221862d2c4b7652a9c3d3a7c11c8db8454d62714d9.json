@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-04T22:37:43.737603+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": 3,\n  \"max_price_per_night\": null,\n  \"month\": 1,\n  \"preferences\": \"cheapest three hotels\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-acd2951b-17c0-47ad-b7d9-d28fc2556a0c",
+    "object": "chat.completion",
+    "created": 1796423863,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": 3,\n  \"max_price_per_night\": null,\n  \"month\": 1,\n  \"preferences\": \"cheapest three hotels\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. The user wants to compare Booking.com and Agoda prices for the cheapest three hotels in my city next month for 3 people. This is about hotels, price comparison, next month, 3 guests. The intents list: 'task2_outlook', 'task4_hotels', 'task4_nearby', 'task6_best_month', 'task8_places', 'combined', 'out_of_scope'.\n\nWhich matches? Possibly task4_hotels: \"Find hotels\" maybe includes price comparison? There's also task6_best_month: best month to travel. Not that. task2_outlook maybe about outlook? Not. task8_places about places. combined maybe multiple tasks. The request is about hotels and price comparison for next month. That's hotels task. So intent likely 'task4_hotels'.\n\nWe need to fill fields: city: user says \"my city\". Not specified. So null. check_in: next month, but no specific date. So null. nights: not specified. null. guests: 3. So guests=3. max_price_per_night: not specified. null. month: next month relative to today (2026-12-04). Next month is January 2027 => month=1. preferences: maybe \"cheapest three hotels\". Could be preferences string. The spec: preferences: string or null. Could include \"cheapest three hotels\". Probably set to \"cheapest three hotels\". out_of_scope_reason: null.\n\nThus JSON:\n\n{\n \"intent\":\"task4_hotels\",\n \"city\":null,\n \"check_in\":null,\n \"nights\":null,\n \"guests\":3,\n \"max_price_per_night\":null,\n \"month\":1,\n \"preferences\":\"cheapest three hotels\",\n \"out_of_scope_reason\":null\n}\n\nCheck that month integer 1-12. Yes.\n\nReturn only JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.192440186,
+      "prompt_tokens": 317,
+      "prompt_time": 0.017017724,
+      "completion_tokens": 470,
+      "completion_time": 0.9768561,
+      "total_tokens": 787,
+      "total_time": 0.993873824,
+      "completion_tokens_details": {
+        "reasoning_tokens": 385
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_d577f40f11",
+    "x_groq": {
+      "id": "req_01m91k9j8hefst43dy7p7ctmjy",
+      "seed": 2147365137
+    },
+    "service_tier": "on_demand"
+  }
+}

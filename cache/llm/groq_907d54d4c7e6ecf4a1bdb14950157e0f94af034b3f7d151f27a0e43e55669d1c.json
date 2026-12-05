@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-04T22:38:16.959472+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": 4,\n  \"guests\": 3,\n  \"max_price_per_night\": null,\n  \"month\": 12,\n  \"preferences\": \"cheapest three hotels\",\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-bbbd03cc-30a6-4b62-aae0-22db86a439ce",
+    "object": "chat.completion",
+    "created": 1796423897,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"intent\": \"task4_hotels\",\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": 4,\n  \"guests\": 3,\n  \"max_price_per_night\": null,\n  \"month\": 12,\n  \"preferences\": \"cheapest three hotels\",\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse intent. The user says \"December and 4 nights, I do not have a maximum I'm looking for the cheapest\". This is about hotels, cheapest three hotels. So intent likely task4_hotels (search hotels). The city is not provided (null). check_in: they gave month December but not date. So check_in null. nights = 4. guests already known from previous: 3. max_price_per_night null (no max). month: December => month 12. preferences: \"cheapest three hotels\". city null.\n\nIntent: task4_hotels.\n\nReturn JSON with fields.\n\nCheck if any other intent? Could be combined? No, just hotels.\n\nThus produce JSON.\n\n"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.13842898,
+      "prompt_tokens": 319,
+      "prompt_time": 0.013213335,
+      "completion_tokens": 233,
+      "completion_time": 0.48711247,
+      "total_tokens": 552,
+      "total_time": 0.500325805,
+      "completion_tokens_details": {
+        "reasoning_tokens": 147
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_dee443f41b",
+    "x_groq": {
+      "id": "req_01m91kak9se048gsz8n0ayztxk",
+      "seed": 819204269
+    },
+    "service_tier": "on_demand"
+  }
+}
