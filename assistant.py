@@ -49,6 +49,36 @@ for _m in range(1, 13):
     MONTH_LOOKUP[calendar.month_abbr[_m].lower()] = _m
     MONTH_LOOKUP[str(_m)] = _m
 
+
+def normalize_month(val: Any) -> Optional[int]:
+    """Convert 6, '6', 'June', 'june', 'Jun' -> 6. Returns None if invalid."""
+    if isinstance(val, bool) or val is None:
+        return None
+    if isinstance(val, int) and 1 <= val <= 12:
+        return val
+    if isinstance(val, float) and val.is_integer() and 1 <= int(val) <= 12:
+        return int(val)
+    if isinstance(val, str):
+        key = val.strip().lower().rstrip(".")
+        return MONTH_LOOKUP.get(key)
+    return None
+
+
+def resolve_month_from_text(text: str, today: Optional[date] = None) -> Optional[int]:
+    """Dynamically resolve month names or relative phrases ('next month', 'this month')."""
+    today = today or date.today()
+    low = text.lower()
+
+    if "next month" in low:
+        return (today.month % 12) + 1
+    if "this month" in low or "current month" in low:
+        return today.month
+
+    for name, num in MONTH_LOOKUP.items():
+        if name.isalpha() and re.search(rf"\b{re.escape(name)}\b", low):
+            return num
+    return None
+
 # =============================================================================
 # LLM Client (temperature=0, disk cache with timestamps, >=1s throttle)
 # =============================================================================
@@ -405,10 +435,16 @@ def parse_and_validate_request(
     except Exception:
         return {"valid": False, "error": "I could not parse your request. Could you rephrase it?"}
 
-    # Validate fields in Python
-    intent = parsed.get("intent", "combined")
-    if intent not in REQUIRED_SLOTS and intent != "out_of_scope":
-        intent = "combined"
+    # Validate tasks list in Python
+    raw_tasks = parsed.get("tasks")
+    if isinstance(raw_tasks, str):
+        raw_tasks = [raw_tasks]
+    if not isinstance(raw_tasks, list):
+        raw_tasks = []
+
+    tasks = [t for t in raw_tasks if t in REQUIRED_SLOTS or t == "out_of_scope"]
+    if not tasks and parsed.get("out_of_scope_reason"):
+        tasks = ["out_of_scope"]
 
     merged = dict(current_slots)
     if isinstance(parsed.get("city"), str) and parsed["city"].strip():
@@ -434,8 +470,10 @@ def parse_and_validate_request(
     if isinstance(price, (int, float)) and float(price) > 0:
         merged["max_price_per_night"] = float(price)
 
-    m_val = parsed.get("month")
-    if (isinstance(m_val, str) and MONTH_LOOKUP.get(m_val)) or (isinstance(m_val, int) and 1 <= m_val <= 12):
+    m_val = normalize_month(parsed.get("month"))
+    if m_val is None:
+        m_val = resolve_month_from_text(user_message)
+    if m_val is not None:
         merged["month"] = m_val
 
     if isinstance(parsed.get("preferences"), str) and parsed["preferences"].strip():
@@ -443,7 +481,7 @@ def parse_and_validate_request(
 
     return {
         "valid": True,
-        "intent": intent,
+        "tasks": tasks,
         "slots": merged,
         "out_of_scope_reason": parsed.get("out_of_scope_reason"),
     }
@@ -473,18 +511,20 @@ def handle_user_message(
             "reply": parsed["error"],
             "slots": current_slots,
             "intent": "unknown",
+            "tasks": [],
             "action": "clarify",
             "passed_number_check": True,
             "tables": [],
             "sources": [],
         }
 
-    intent = parsed["intent"]
+    tasks = parsed["tasks"]
+    intent = tasks[0] if len(tasks) == 1 else ("combined" if tasks else "unknown")
     slots = parsed["slots"]
     out_reason = parsed["out_of_scope_reason"]
 
     # 1. Decline out-of-scope city or topic
-    if intent == "out_of_scope" or out_reason:
+    if "out_of_scope" in tasks or out_reason:
         return {
             "reply": (
                 f"Sorry, I can only help plan stays in {ASSIGNED_CITY} using our city incident, "
@@ -492,6 +532,7 @@ def handle_user_message(
             ),
             "slots": slots,
             "intent": "out_of_scope",
+            "tasks": ["out_of_scope"],
             "action": "decline",
             "passed_number_check": True,
             "tables": [],
@@ -506,14 +547,36 @@ def handle_user_message(
             ),
             "slots": slots,
             "intent": "out_of_scope",
+            "tasks": ["out_of_scope"],
             "action": "decline",
             "passed_number_check": True,
             "tables": [],
             "sources": [],
         }
 
-    # 2. Ask a follow-up if required fields are missing
-    missing = [f for f in REQUIRED_SLOTS.get(intent, []) if slots.get(f) is None]
+    if not tasks:
+        return {
+            "reply": (
+                f"Could you clarify what you'd like to know about {ASSIGNED_CITY}—such as "
+                "monthly reported incidents, hotels, best month to visit, or places to visit?"
+            ),
+            "slots": slots,
+            "intent": "unknown",
+            "tasks": [],
+            "action": "clarify",
+            "passed_number_check": True,
+            "tables": [],
+            "sources": [],
+        }
+
+    # 2. Ask a follow-up if required fields are missing for the requested tasks
+    needed: list[str] = []
+    for t in tasks:
+        for field in REQUIRED_SLOTS.get(t, []):
+            if field not in needed:
+                needed.append(field)
+
+    missing = [f for f in needed if slots.get(f) is None]
     if missing:
         nice_names = {
             "month": "which month you plan to visit",
@@ -527,28 +590,29 @@ def handle_user_message(
             "reply": f"To look that up accurately, could you tell me {asked}?",
             "slots": slots,
             "intent": intent,
+            "tasks": tasks,
             "action": "clarify",
             "passed_number_check": True,
             "tables": [],
             "sources": [],
         }
 
-    # 3. Run the relevant Task 2 / 4 / 6 / 8 pipelines
+    # 3. Run only the requested Task 2 / 4 / 6 / 8 pipelines
     facts_blocks: list[str] = []
     tables: list[tuple[str, pd.DataFrame]] = []
     sources: list[str] = []
 
-    if intent in ("task2_outlook", "combined"):
+    if "task2_outlook" in tasks:
         _, fifteen_df, src = run_task2_outlook(slots["month"])
         facts_blocks.append("TASK 2 MONTHLY OUTLOOK (CSV):\n" + fifteen_df.to_csv(index=False))
         tables.append((f"Task 2: Monthly Outlook ({calendar.month_name[slots['month']]})", fifteen_df))
         sources.append(src)
 
-    if intent in ("task4_hotels", "task4_nearby", "combined"):
+    if "task4_hotels" in tasks or "task4_nearby" in tasks:
         hotels_df, nearby_df, src = run_task4_hotels(
             month=slots["month"],
             max_price=slots["max_price_per_night"],
-            include_nearby=(intent == "task4_nearby"),
+            include_nearby=("task4_nearby" in tasks),
         )
         facts_blocks.append("TASK 4 HOTELS (CSV):\n" + hotels_df.to_csv(index=False))
         tables.append(("Task 4: Matching Hotels", hotels_df))
@@ -557,13 +621,13 @@ def handle_user_message(
             tables.append(("Task 4: Nearby Alternatives (within 2 km)", nearby_df))
         sources.append(src)
 
-    if intent in ("task6_best_month", "combined"):
+    if "task6_best_month" in tasks:
         t6_df, src = run_task6_best_months()
         facts_blocks.append("TASK 6 BEST MONTHS (CSV):\n" + t6_df.to_csv(index=False))
         tables.append(("Task 6: Best Months to Visit", t6_df))
         sources.append(src)
 
-    if intent in ("task8_places", "combined"):
+    if "task8_places" in tasks:
         attr_df, hood_df, src = run_task8_places(slots["month"])
         facts_blocks.append("TASK 8 TOP 10 ATTRACTIONS (CSV):\n" + attr_df.to_csv(index=False))
         facts_blocks.append("TASK 8 TOP 5 NEIGHBOURHOODS (CSV):\n" + hood_df.to_csv(index=False))

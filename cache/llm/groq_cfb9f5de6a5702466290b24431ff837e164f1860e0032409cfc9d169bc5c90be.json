@@ -1,0 +1,46 @@
+{
+  "retrieved_at": "2026-12-05T22:35:53.644467+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"tasks\": [\"task4_nearby\"],\n  \"city\": \"New York\",\n  \"check_in\": \"2026-12-12\",\n  \"nights\": 3,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+  "raw_response": {
+    "id": "chatcmpl-4a22e292-ca02-403c-8ab7-ccdc444d01ae",
+    "object": "chat.completion",
+    "created": 1796510153,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"tasks\": [\"task4_nearby\"],\n  \"city\": \"New York\",\n  \"check_in\": \"2026-12-12\",\n  \"nights\": 3,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": null\n}",
+          "reasoning": "We need to parse request. It's about a hotel near Union Square (NYC). Need to set tasks: includes finding hotels and cheaper nearby hotels. That's task4_nearby (cheaper or nearby hotels near a specific hotel/landmark). Also maybe task4_hotels? The request: \"Find me a hotel near Union Square for three nights next weekend and show me cheaper ones nearby.\" So we need both finding a hotel near Union Square (task4_nearby) and also cheaper ones nearby (still task4_nearby). Could also include task4_hotels but the request is about nearby cheaper hotels, so task4_nearby is appropriate. We'll include that task.\n\nNow fill fields:\n\ncity: New York (the assistant covers ONLY New York). So city = \"New York\".\n\ncheck_in: next weekend relative to today 2026-12-05 (Monday). Next weekend would be Saturday and Sunday of the upcoming weekend? Usually \"next weekend\" from Monday means the upcoming Saturday (2026-12-12) and Sunday (2026-12-13). Check-in date likely Saturday 2026-12-12. We'll set check_in = \"2026-12-12\". (Assume check-in on Saturday.)\n\nnights: 3 nights.\n\nguests: not specified, set null.\n\nmax_price_per_night: not specified, null.\n\nmonth: month of check-in is December (12). But month field is for month requested maybe for best month etc. Not needed; we can set null because not asked. However we could set month = 12? The spec: month: integer 1-12 or null (convert month names and 'next month' to 1-12). The request didn't ask for month. So set null.\n\npreferences: null.\n\nout_of_scope: false, so out_of_scope_reason null.\n\ntasks: array containing 'task4_nearby'.\n\nReturn JSON.\n\n"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.076477255,
+      "prompt_tokens": 458,
+      "prompt_time": 0.008897383,
+      "completion_tokens": 486,
+      "completion_time": 1.068961353,
+      "total_tokens": 944,
+      "total_time": 1.077858736,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 397
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_c868cf1eaa",
+    "x_groq": {
+      "id": "req_01m945jxswexp8v2rengh3hehd",
+      "seed": 1045897860
+    },
+    "service_tier": "on_demand"
+  }
+}

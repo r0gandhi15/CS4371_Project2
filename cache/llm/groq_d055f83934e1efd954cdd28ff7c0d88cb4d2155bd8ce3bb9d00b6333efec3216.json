@@ -1,0 +1,46 @@
+{
+  "retrieved_at": "2026-12-05T23:43:56.568501+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"tasks\": [\"out_of_scope\"],\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The request is about Miami, which is outside the supported city (New York).\"\n}",
+  "raw_response": {
+    "id": "chatcmpl-8d96dfad-2b3a-4abb-9eb0-c176012c079e",
+    "object": "chat.completion",
+    "created": 1796514236,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"tasks\": [\"out_of_scope\"],\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The request is about Miami, which is outside the supported city (New York).\"\n}",
+          "reasoning": "We need to parse request. The user asks about safest hotel in Miami. City is Miami, not New York. So out_of_scope. According to spec, tasks should include 'out_of_scope'. city should be null? Or maybe keep previous city? The request is about Miami, which is out of scope. So set city null, other fields null, out_of_scope_reason with explanation. tasks array includes 'out_of_scope'. Return JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.076507978,
+      "prompt_tokens": 463,
+      "prompt_time": 0.277840219,
+      "completion_tokens": 185,
+      "completion_time": 0.383507258,
+      "total_tokens": 648,
+      "total_time": 0.661347477,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 91
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_bb691ea66b",
+    "x_groq": {
+      "id": "req_01m949fhh2eppvmzsxxzamq754",
+      "seed": 40632265
+    },
+    "service_tier": "on_demand"
+  }
+}

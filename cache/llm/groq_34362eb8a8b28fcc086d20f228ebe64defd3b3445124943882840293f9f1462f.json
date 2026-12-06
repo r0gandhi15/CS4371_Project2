@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-05T22:35:17.082526+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "content": "{\n  \"tasks\": [\"out_of_scope\"],\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The request is about San Francisco, but the assistant only provides information for New York.\"\n}",
+  "raw_response": {
+    "id": "chatcmpl-d634faf6-d321-476f-a5d9-4b891e77ef03",
+    "object": "chat.completion",
+    "created": 1796510117,
+    "model": "openai/gpt-oss-120b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"tasks\": [\"out_of_scope\"],\n  \"city\": null,\n  \"check_in\": null,\n  \"nights\": null,\n  \"guests\": null,\n  \"max_price_per_night\": null,\n  \"month\": null,\n  \"preferences\": null,\n  \"out_of_scope_reason\": \"The request is about San Francisco, but the assistant only provides information for New York.\"\n}",
+          "reasoning": "We need to parse request. The user asks about San Francisco, which is not New York. The system says we cover ONLY New York. So this request is out of scope. We must return JSON with tasks containing 'out_of_scope' and out_of_scope_reason explaining it's about a different city. city should be null (since not New York). check_in, nights, guests, max_price_per_night, month, preferences all null. tasks array includes 'out_of_scope'. out_of_scope_reason: something like \"Request concerns San Francisco, but the assistant only covers New York.\" Return JSON."
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.076835891,
+      "prompt_tokens": 457,
+      "prompt_time": 0.019792512,
+      "completion_tokens": 216,
+      "completion_time": 0.446562181,
+      "total_tokens": 673,
+      "total_time": 0.466354693,
+      "completion_tokens_details": {
+        "reasoning_tokens": 122
+      }
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_c868cf1eaa",
+    "x_groq": {
+      "id": "req_01m945httwe9q87gzh3n3z1bbm",
+      "seed": 1174872104
+    },
+    "service_tier": "on_demand"
+  }
+}
